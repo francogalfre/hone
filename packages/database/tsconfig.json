@@ -1,0 +1,9 @@
+{
+  "extends": "@hone/configuration/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "types": ["bun"],
+    "paths": { "@tests/*": ["./tests/*"] }
+  },
+  "include": ["src", "tests", "drizzle.config.ts"]
+}
