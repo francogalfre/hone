@@ -3,8 +3,9 @@ import opentype from "opentype.js";
 import { Resvg } from "@resvg/resvg-js";
 
 const ROOT = process.argv[2] ?? "branding";
-const STONE = fs.readFileSync(`${ROOT}/source/stone.png`).toString("base64");
-const STONE_RATIO = 744 / 1165;
+const STONE_FILE = fs.readFileSync(`${ROOT}/source/stone.png`);
+const STONE = STONE_FILE.toString("base64");
+const STONE_RATIO = STONE_FILE.readUInt32BE(20) / STONE_FILE.readUInt32BE(16);
 const fonts = {
   regular: opentype.loadSync(`${ROOT}/fonts/schibsted-regular.ttf`),
   medium: opentype.loadSync(`${ROOT}/fonts/schibsted-medium.ttf`),
@@ -33,15 +34,15 @@ const icon = (size) => {
 const logo = (width) => svg(width, Math.round(width * STONE_RATIO), stone(0, 0, width));
 
 const lockup = (color) => {
-  const height = 120, width = height / STONE_RATIO, fontSize = 76, gap = 26;
+  const height = 120, width = height / STONE_RATIO, fontSize = 80, gap = 24;
   const total = width + gap + fonts.medium.getAdvanceWidth("hone", fontSize) + 6;
   return svg(total, height, stone(0, 0, width) + text("hone", width + gap, height / 2 + fontSize * 0.34, fontSize, color, fonts.medium));
 };
 
 const social = () => {
-  const width = 1280, height = 640, stoneWidth = 270;
+  const width = 1280, height = 640, stoneWidth = 190;
   const body = [
-    stone((width - stoneWidth) / 2, 56, stoneWidth),
+    stone((width - stoneWidth) / 2, 50, stoneWidth),
     centered("Your agent gets", 338, 64, C.ink, fonts.medium, width),
     centered("sharper every night.", 408, 64, C.gray, fonts.medium, width),
     centered("Hone reads your agent's traces, finds where it fails,", 478, 22, C.sub, fonts.regular, width),

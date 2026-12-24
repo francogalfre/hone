@@ -11,8 +11,8 @@ The line that goes with it: **Your agent gets sharper every night.**
 
 | file | use |
 | --- | --- |
-| `source/stone.png` | The original image, 1165 by 744, transparent background. Every other file is made from it |
-| `icons/logo.png`, `icons/logo-large.png` | The stone on its own, 480 and 960 px wide: landing page, README, launch video |
+| `source/stone.png` | The original image, a square stone of 882 by 865, transparent background. Every other file is made from it |
+| `icons/logo.png`, `icons/logo-large.png` | The stone on its own, 480 and 960 px wide: landing page, README, launch video. The large one is upscaled from the source |
 | `icons/16.png` to `icons/512.png` | The stone centered on a transparent square: favicon, avatars, the app icon |
 | `icons/lockup-light.png`, `icons/lockup-dark.png` | Stone and wordmark, for light and dark backgrounds |
 | `icons/social.png` | GitHub social preview and link cards, 1280 by 640 |
