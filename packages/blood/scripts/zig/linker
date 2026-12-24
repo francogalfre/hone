@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# wasm-ld from the ziglang pip package, see scripts/zig/compiler.
+set -euo pipefail
+exec "${ZIG_PYTHON:-python3}" -m ziglang wasm-ld "$@"

@@ -22,6 +22,7 @@ How to write here:
 - 2026-12-24: Brand files are generated: run `bun run branding` after changing `tools/branding/build.mjs`. The wordmark is Schibsted Grotesk converted to paths. The maintainer rejected a redrawn vector logo and a black tile: use `branding/source/stone.png` as is, on its transparent background.
 - 2026-12-24: OpenTelemetry packages stay on the 2.12 and 0.223 line, the peer range of `@vercel/otel`. Bun picks 3.x if left alone.
 - 2026-12-24: The maintainer's checkout may be in use by another session. Work in a git worktree next to it.
+- 2026-12-24: `@hone/blood` has no caller until #17. Its route must list `module/nearest.wasm` in `outputFileTracingIncludes`, never tried in a Next.js build.
 
 ## Open
 
