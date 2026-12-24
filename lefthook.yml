@@ -19,6 +19,9 @@ pre-commit:
 
     - name: file length
       glob: "*.{ts,tsx,js,jsx,css,md,json,jsonc,yml,yaml}"
+      exclude:
+        - "**/tests/fixtures/**"
+        - "**/migrations/meta/**"
       run: |
         status=0
         for file in {staged_files}; do
