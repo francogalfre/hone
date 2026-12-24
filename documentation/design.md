@@ -2,10 +2,14 @@
 
 The look and voice of the dashboard, the README and pull requests written by Hone. Read it before any UI, copy or README change.
 
+## Brand
+
+The mark is a whetstone with the Dagaz rune, and the line is "Your agent gets sharper every night". Files, palette and rules live in [branding/README.md](../branding/README.md).
+
 ## Principles
 
 - **Evidence first.** Every screen answers "is my agent getting better, and why do you think so". Numbers come with the runs behind them.
-- **Quiet.** Dark by default, one accent for pass and one for fail, no decoration.
+- **Quiet.** Dark by default, Ember as the only brand accent, green and red only for pass and fail, no decoration.
 - **One thing per screen.** Runs, one run, failure modes, proposals, calibration.
 
 ## Palette
@@ -15,6 +19,8 @@ The look and voice of the dashboard, the README and pull requests written by Hon
 | `ink` | `#0B0B0F` | background |
 | `paper` | `#F4F1EA` | text |
 | `muted` | `#8A8A93` | secondary text |
+| `stone` | `#24242B` | panels and cards |
+| `ember` | `#F2752B` | the brand accent: links, the logo, the primary button. Never a score |
 | `pass` | `#4BE38A` | a passing score or a winning proposal, only |
 | `fail` | `#FF5A4E` | a failing score or a regression, only |
 

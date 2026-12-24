@@ -1,10 +1,14 @@
 <a id="readme-top"></a>
 
 <div align="center">
+  <img src="branding/icons/stone.png" alt="The Hone mark: a whetstone with the Dagaz rune glowing in orange" width="240">
+
   <h3 align="center">Hone</h3>
 
   <p align="center">
-    Your agent gets better every night. Hone reads your AI SDK traces, finds where your agent fails, proves a fix on real cases and opens a pull request. Open source, on your own Vercel.
+    <b>Your agent gets sharper every night.</b>
+    <br />
+    Hone reads your AI SDK traces, finds where your agent fails, proves a fix on real cases and opens a pull request. Open source, on your own Vercel.
     <br />
     <br />
     <a href="documentation">Explore the documentation »</a>

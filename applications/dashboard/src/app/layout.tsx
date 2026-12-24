@@ -9,7 +9,7 @@ type RootLayoutProperties = {
 
 export const metadata: Metadata = {
   title: "Hone",
-  description: "Your agent gets better every night, on your own Vercel.",
+  description: "Your agent gets sharper every night. Open source, on your own Vercel.",
 };
 
 export default function RootLayout(properties: RootLayoutProperties): ReactNode {
