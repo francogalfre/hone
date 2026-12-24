@@ -58,7 +58,8 @@
         "**/drizzle.config.ts",
         "**/postcss.config.mjs",
         "**/src/app/**/page.tsx",
-        "**/src/app/**/layout.tsx"
+        "**/src/app/**/layout.tsx",
+        "**/src/app/**/not-found.tsx"
       ],
       "rules": {
         "import/no-default-export": "off"

@@ -11,6 +11,9 @@
     "test": "bun test ./tests"
   },
   "dependencies": {
+    "@hone/database": "workspace:*",
+    "@hone/sdk": "workspace:*",
+    "@vercel/blob": "2.9.0",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
