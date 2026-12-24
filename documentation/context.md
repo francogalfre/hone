@@ -4,7 +4,14 @@ What Hone is, who it is for, and the words we use. Read it before any product de
 
 ## One line
 
-Hone makes your AI agent better every night. It reads your agent's traces, finds where it fails, proves a fix on real cases and opens a pull request. Open source, on your own Vercel.
+Your agent gets sharper every night. Add one line to your agent and connect your Vercel account: Hone reads its traces overnight, finds where it fails, tests a fix on real cases and opens a pull request with the proof. Open source, on your own Vercel.
+
+## Pitch
+
+- **For anyone with an AI SDK agent**, whatever it does: support, bookings, sales, research. No eval knowledge, no dataset, no dashboard to learn.
+- **The user does two things**: adds one line and connects Vercel. Then they read a pull request and decide.
+- **Why believe it**: every pull request shows the failure, the runs it hit, and the score before and after on cases the change never saw.
+- **What we never claim**: that the agent improves without review, that every night brings a change, or a speed or quality number we did not measure.
 
 ## The problem
 

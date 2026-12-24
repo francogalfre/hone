@@ -10,6 +10,7 @@ The mark is the original PNG of a whetstone with the Dagaz rune, always shown as
 
 - **Evidence first.** Every screen answers "is my agent getting better, and why do you think so". Numbers come with the runs behind them.
 - **Clean and light.** A near white page, black text, headlines in two tones, black buttons, a lot of space. The stone is the only color.
+- **Finished is not good.** A run that completed without an error is written in `muted`. Green is for a judge's pass.
 - **One thing per screen.** Runs, one run, failure modes, proposals, calibration.
 
 ## Palette

@@ -8,7 +8,7 @@
   <p align="center">
     <b>Your agent gets sharper every night.</b>
     <br />
-    Hone reads your AI SDK traces, finds where your agent fails, proves a fix on real cases and opens a pull request. Open source, on your own Vercel.
+    Add one line to your agent and connect your Vercel account. Hone reads its traces overnight, finds where it fails, tests a fix on real cases and opens a pull request with the proof. Open source, on your own Vercel.
     <br />
     <br />
     <a href="documentation">Explore the documentation »</a>
@@ -17,9 +17,15 @@
 
 ## What it does
 
-You ship an agent, people use it, and some conversations go wrong. Today you find them by reading logs and fix them by editing the prompt and hoping. Hone closes that loop on your own Vercel account:
+You ship an agent, people use it, and some conversations go wrong. Today you find them by reading logs and fix them by editing the prompt and hoping. Hone does that work at night. This is all you add, in `instrumentation.ts`:
 
-1. **Capture**: two lines in `instrumentation.ts` send every AI SDK call to your Hone.
+```ts
+export { registerHone as register } from "@hone/sdk";
+```
+
+Then the loop runs on its own, in your own Vercel account:
+
+1. **Capture**: that line sends every AI SDK call to your Hone. No dashboards to wire, no datasets to prepare.
 2. **Judge**: each night a sample of runs is scored by judges you calibrate with your own pass or fail marks.
 3. **Group**: failures become named modes, like "rescheduling books a second appointment".
 4. **Cases**: real failing runs become test cases, opened as a pull request.
@@ -29,7 +35,7 @@ Your traces never leave your account. Your AI Gateway key pays for the judging. 
 
 ## Status
 
-Scaffold. Nothing works yet besides the dashboard's health check. The plan and its milestones are in [documentation/plan.md](./documentation/plan.md).
+In progress: traces first, then the judge, then the pull requests. `@hone/sdk` is not on npm yet. The plan and its milestones are in [documentation/plan.md](./documentation/plan.md).
 
 ## Getting started
 
