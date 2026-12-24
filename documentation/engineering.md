@@ -57,6 +57,13 @@ Versions are pinned in each `package.json`. `bunfig.toml` refuses packages publi
 .claude/                  Claude Code entry point and symlinks into .agents
 .github/                  workflows, templates, CODEOWNERS, Dependabot
 applications/dashboard/   Next.js: dashboard, ingest API, nightly workflow, the GitHub App. The thing users deploy
+  src/app/                  routes, each page with its own components/ and actions.ts
+  src/components/           components used by two or more pages
+  src/controllers/          one module per use case: ingest, connect, runs
+  src/services/             the outside: Vercel API, Blob, database
+  src/schemas/              Zod schemas and types, one module per domain
+  src/lib/                  environment, access control, ingest wire protocol, site constants
+  src/utils/                pure helpers: format, cursor, compare
 packages/sdk/             @hone/sdk, installed in the user's agent; owns the wire schema of the spans it sends
 packages/database/        Drizzle schema, migrations and the stored types
 packages/loop/            the nightly loop: judge/, failures/, optimizer/, replay/
@@ -105,3 +112,4 @@ Each decision has a date. Changing one means writing a new line, not editing the
 - **2026-12-24**: The bug of the dentist example lives in its instructions and tool texts, not in code, because Hone never changes code.
 - **2026-12-24**: `@hone/blood` holds the Blood kernels, so the compiler stays away from every other package. The binary is checked in with its SHA-256, because the Vercel build has no Blood toolchain.
 - **2026-12-24**: A scorer is a Markdown file: YAML front matter (`name`, `description`, `stage`, `threshold`, `sampleRate`, `labels`) and a rubric body. The threshold and sample rate live in the file, unlike Warp. Parsed strictly with Zod in `packages/loop/src/judge`; the defaults `task`, `tools` and `tone` live in `packages/loop/scorers/`.
+- **2026-12-24**: Applications are organized by layer (`app`, `components`, `controllers`, `services`, `schemas`, `lib`, `utils`), not by feature, so the dashboard reads like a conventional Next.js app. Packages stay organized by feature. Dependencies go `app`, `controllers`, `services`, then `lib`, `schemas` and `utils`. This replaces "organize by feature, then by role" for applications only.
