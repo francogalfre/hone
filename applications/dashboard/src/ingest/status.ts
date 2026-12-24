@@ -1,0 +1,6 @@
+export const STATUS_ACCEPTED = 202;
+export const STATUS_BAD_REQUEST = 400;
+export const STATUS_UNAUTHORIZED = 401;
+export const STATUS_PAYLOAD_TOO_LARGE = 413;
+export const STATUS_UNPROCESSABLE = 422;
+export const STATUS_UNAVAILABLE = 503;
