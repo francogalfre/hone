@@ -58,7 +58,7 @@ describe("decideAccess", () => {
   });
 
   test("keeps the open paths open, even without a password configured", () => {
-    for (const pathname of ["/api/ingest", "/api/health"]) {
+    for (const pathname of ["/api/ingest", "/api/github", "/api/health"]) {
       expect(decide(pathname, null)).toBe("allowed");
       expect(decideWithPassword(pathname, null, undefined)).toBe("allowed");
     }
@@ -72,6 +72,12 @@ describe("decideAccess", () => {
   test("does not open anything through look alike paths", () => {
     const tricks = [
       "/api/ingestx",
+      "/api/githubx",
+      "/api/github/",
+      "/api/github/extra",
+      "/api/%67ithub",
+      "/github",
+      "/github/",
       "/api/ingest/",
       "/api/ingest/extra",
       "/api/ingest/../",

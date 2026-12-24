@@ -13,7 +13,7 @@ const projectGroupSchema = z.object({
   projects: z.array(projectChoiceSchema),
 });
 
-const tokenFieldSchema = z
+export const tokenFieldSchema = z
   .string("Paste a Vercel access token.")
   .trim()
   .min(1, "Paste a Vercel access token.")

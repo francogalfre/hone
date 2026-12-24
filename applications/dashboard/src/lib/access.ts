@@ -4,7 +4,12 @@ import { PASSWORD_MINIMUM_LENGTH } from "@/schemas/environment";
 import type { AccessDecision, AccessRequest } from "@/schemas/access";
 import { areSecretsEqual } from "@/utils/compare";
 
-const OPEN_PATHS: ReadonlySet<string> = new Set(["/api/ingest", "/api/health", "/favicon.ico"]);
+const OPEN_PATHS: ReadonlySet<string> = new Set([
+  "/api/ingest",
+  "/api/github",
+  "/api/health",
+  "/favicon.ico",
+]);
 const OPEN_ASSET_PREFIX = "/_next/static/";
 const FORBIDDEN_ASSET_FRAGMENTS: readonly string[] = ["%", ".."];
 const BASIC_HEADER_PATTERN = /^basic +(\S+)$/i;

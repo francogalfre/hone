@@ -1,6 +1,7 @@
 import type { z } from "zod";
 
 import {
+  projectSchema,
   projectsAnswerSchema,
   teamsAnswerSchema,
   variablesAnswerSchema,
@@ -11,6 +12,7 @@ import type {
   VercelContext,
   VercelProject,
   VercelTeam,
+  WriteVariablesRequest,
 } from "@/schemas/vercel";
 
 const VERCEL_API_ORIGIN = "https://api.vercel.com";
@@ -19,6 +21,7 @@ const MAXIMUM_PROJECT_PAGES = 10;
 const TIMEOUT_ERROR_NAME = "TimeoutError";
 const HONE_URL_VARIABLE = "HONE_URL";
 const HONE_TOKEN_VARIABLE = "HONE_TOKEN";
+const NOT_IN_SCOPE_STATUSES: ReadonlySet<number> = new Set([403, 404]);
 const VARIABLE_TARGETS = ["production", "preview"];
 
 const TOKEN_REJECTED_MESSAGE =
@@ -87,11 +90,46 @@ function buildProjectsPath(teamId: string | null, continuation: string | null): 
   return `/v10/projects?${query.toString()}`;
 }
 
+export async function findOwnProject(
+  context: VercelContext,
+  projectId: string,
+  teamId: string | null,
+): Promise<VercelProject | null> {
+  const query = teamId === null ? "" : `?${new URLSearchParams({ teamId }).toString()}`;
+  const path = `/v9/projects/${encodeURIComponent(projectId)}${query}`;
+
+  try {
+    return await requestVercel(context, path, { method: "GET" }, projectSchema);
+  } catch (error) {
+    if (error instanceof VercelRequestError && NOT_IN_SCOPE_STATUSES.has(error.status ?? 0)) {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
 export async function connectProject(request: ConnectProjectRequest): Promise<void> {
+  await writeVariables({
+    context: request.context,
+    projectId: request.projectId,
+    teamId: request.teamId,
+    variables: [
+      { key: HONE_URL_VARIABLE, value: request.honeUrl, type: "plain" },
+      { key: HONE_TOKEN_VARIABLE, value: request.honeToken, type: "sensitive" },
+    ],
+  });
+}
+
+export async function writeVariables(request: WriteVariablesRequest): Promise<void> {
+  const variables = request.variables.map((variable) => ({
+    ...variable,
+    target: VARIABLE_TARGETS,
+  }));
   const answer = await requestVercel(
     request.context,
     buildVariablesPath(request),
-    { method: "POST", body: JSON.stringify(buildVariables(request)) },
+    { method: "POST", body: JSON.stringify(variables) },
     variablesAnswerSchema,
   );
 
@@ -100,7 +138,7 @@ export async function connectProject(request: ConnectProjectRequest): Promise<vo
   }
 }
 
-function buildVariablesPath(request: ConnectProjectRequest): string {
+function buildVariablesPath(request: WriteVariablesRequest): string {
   const query = new URLSearchParams({ upsert: "true" });
 
   if (request.teamId !== null) {
@@ -108,18 +146,6 @@ function buildVariablesPath(request: ConnectProjectRequest): string {
   }
 
   return `/v10/projects/${encodeURIComponent(request.projectId)}/env?${query.toString()}`;
-}
-
-function buildVariables(request: ConnectProjectRequest): Record<string, string | string[]>[] {
-  return [
-    { key: HONE_URL_VARIABLE, value: request.honeUrl, type: "plain", target: VARIABLE_TARGETS },
-    {
-      key: HONE_TOKEN_VARIABLE,
-      value: request.honeToken,
-      type: "sensitive",
-      target: VARIABLE_TARGETS,
-    },
-  ];
 }
 
 async function requestVercel<Schema extends z.ZodType>(
@@ -131,7 +157,7 @@ async function requestVercel<Schema extends z.ZodType>(
   const response = await sendRequest(context, path, init);
 
   if (!response.ok) {
-    throw new VercelRequestError(describeFailedStatus(response.status));
+    throw new VercelRequestError(describeFailedStatus(response.status), response.status);
   }
 
   return readAnswer(response, schema);

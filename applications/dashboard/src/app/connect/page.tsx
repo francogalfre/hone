@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { Alert } from "@/app/connect/components/alert";
+import { Alert } from "@/components/alert";
 import { ConnectFlow } from "@/app/connect/components/flow";
 import { MISSING_ADDRESS_MESSAGE } from "@/controllers/connect";
 import { readHoneUrl } from "@/lib/environment";

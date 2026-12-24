@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { Alert } from "@/app/connect/components/alert";
-import { SubmitButton } from "@/app/connect/components/button";
+import { Alert } from "@/components/alert";
+import { SubmitButton } from "@/components/button";
 
 const TOKENS_URL = "https://vercel.com/account/tokens";
 

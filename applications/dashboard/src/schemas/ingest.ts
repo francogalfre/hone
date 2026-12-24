@@ -12,6 +12,8 @@ export type IngestCollaborators = {
   logEvent: (event: LoggedEvent) => void;
 };
 
+export type BytesReading = { kind: "bytes"; bytes: Uint8Array } | { kind: "too-large" };
+
 export type BodyReading = { kind: "text"; text: string } | { kind: "too-large" };
 
 export type BatchParsing =

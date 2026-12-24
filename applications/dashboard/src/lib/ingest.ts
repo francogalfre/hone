@@ -3,7 +3,7 @@ import type { ZodError } from "zod";
 import { MAXIMUM_BATCH_SIZE_IN_BYTES } from "@hone/sdk/wire/limits";
 import { spanBatchSchema } from "@hone/sdk/wire/schema";
 
-import type { BatchParsing, BodyReading } from "@/schemas/ingest";
+import type { BatchParsing, BodyReading, BytesReading } from "@/schemas/ingest";
 import { areSecretsEqual } from "@/utils/compare";
 
 export const STATUS_ACCEPTED = 202;
@@ -21,7 +21,7 @@ const ISSUE_PATH_SEPARATOR = ".";
 const BEARER_HEADER_PATTERN = /^bearer +(\S+)$/i;
 const BEARER_CHALLENGE = "Bearer";
 const NO_STORE = "no-store";
-const TOO_LARGE: BodyReading = { kind: "too-large" };
+const TOO_LARGE = { kind: "too-large" } as const;
 
 export function isTokenValid(authorizationHeader: string | null, expectedToken: string): boolean {
   if (authorizationHeader === null) {
@@ -39,40 +39,56 @@ export function isTokenValid(authorizationHeader: string | null, expectedToken: 
 }
 
 export async function readLimitedBody(request: Request): Promise<BodyReading> {
-  if (isDeclaredTooLarge(request.headers.get("content-length"))) {
+  const reading = await readLimitedBytes(request, MAXIMUM_BATCH_SIZE_IN_BYTES);
+
+  if (reading.kind === "too-large") {
+    return TOO_LARGE;
+  }
+
+  return { kind: "text", text: new TextDecoder().decode(reading.bytes) };
+}
+
+export async function readLimitedBytes(
+  request: Request,
+  maximumSizeInBytes: number,
+): Promise<BytesReading> {
+  if (isDeclaredTooLarge(request.headers.get("content-length"), maximumSizeInBytes)) {
     return TOO_LARGE;
   }
 
   if (request.body === null) {
-    return { kind: "text", text: "" };
+    return { kind: "bytes", bytes: new Uint8Array() };
   }
 
-  return readStreamWithinLimit(request.body);
+  return readStreamWithinLimit(request.body, maximumSizeInBytes);
 }
 
-function isDeclaredTooLarge(contentLength: string | null): boolean {
+function isDeclaredTooLarge(contentLength: string | null, maximumSizeInBytes: number): boolean {
   if (contentLength === null) {
     return false;
   }
 
-  return Number(contentLength) > MAXIMUM_BATCH_SIZE_IN_BYTES;
+  return Number(contentLength) > maximumSizeInBytes;
 }
 
-async function readStreamWithinLimit(stream: ReadableStream<Uint8Array>): Promise<BodyReading> {
+async function readStreamWithinLimit(
+  stream: ReadableStream<Uint8Array>,
+  maximumSizeInBytes: number,
+): Promise<BytesReading> {
   const chunks: Uint8Array[] = [];
   let totalSizeInBytes = 0;
 
   for await (const chunk of stream) {
     totalSizeInBytes += chunk.byteLength;
 
-    if (totalSizeInBytes > MAXIMUM_BATCH_SIZE_IN_BYTES) {
+    if (totalSizeInBytes > maximumSizeInBytes) {
       return TOO_LARGE;
     }
 
     chunks.push(chunk);
   }
 
-  return { kind: "text", text: new TextDecoder().decode(Buffer.concat(chunks)) };
+  return { kind: "bytes", bytes: Buffer.concat(chunks) };
 }
 
 export function parseBatch(text: string): BatchParsing {

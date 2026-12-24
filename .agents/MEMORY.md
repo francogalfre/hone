@@ -25,6 +25,8 @@ How to write here:
 - 2026-12-24: `@hone/blood` has no caller until #17. Its route must list `module/nearest.wasm` in `outputFileTracingIncludes`, never tried in a Next.js build.
 - 2026-12-24: The dashboard `src` is organized by layer (app, components, controllers, services, schemas, lib, utils). `app/connect/actions.ts` is the only `"use server"` file and wraps `controllers/connect.ts`. Tests mirror it, with shared fakes in `tests/support/`. Wiring of real collaborators lives in controllers (`createIngestCollaborators`, `openStoredRun`, `loadNewestRuns`), so `route.ts` and pages never import services.
 
+- 2026-12-24: The GitHub screen needs `VERCEL_PROJECT_ID`, a Vercel system variable, to find Hone's own project and team. The manifest has no `name`, so GitHub asks the user for one. Nothing reads the three GitHub variables yet except the webhook route; the PEM is multi line.
+
 ## Open
 
 - 2026-12-24: eve registers its own copy of `@ai-sdk/otel` and hides inputs and outputs in production by default. Whether `registerHone` works inside an eve project is untested.

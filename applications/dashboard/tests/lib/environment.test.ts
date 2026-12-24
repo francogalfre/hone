@@ -1,6 +1,11 @@
 import { describe, expect, test } from "bun:test";
 
-import { readEnvironment } from "@/lib/environment";
+import {
+  hasGithubCredentials,
+  readEnvironment,
+  readOwnProjectId,
+  readWebhookSecret,
+} from "@/lib/environment";
 import type { EnvironmentSource } from "@/schemas/environment";
 
 const VALID_SOURCE: EnvironmentSource = {
@@ -95,5 +100,36 @@ describe("readEnvironment", () => {
     ]) {
       expect(message).not.toContain(leaked);
     }
+  });
+});
+
+describe("GitHub App variables", () => {
+  test("stay optional so the dashboard works before the setup", () => {
+    const environment = readEnvironment(VALID_SOURCE);
+
+    expect(environment.githubAppId).toBeUndefined();
+    expect(environment.githubWebhookSecret).toBeUndefined();
+    expect(hasGithubCredentials(VALID_SOURCE)).toBe(false);
+  });
+
+  test("count as set only when all three exist", () => {
+    const partial = { GITHUB_APP_ID: "1", GITHUB_WEBHOOK_SECRET: "secret" };
+
+    expect(hasGithubCredentials(partial)).toBe(false);
+    expect(hasGithubCredentials({ ...partial, GITHUB_APP_PRIVATE_KEY: "key" })).toBe(true);
+  });
+
+  test("read the webhook secret, and nothing when it is empty", () => {
+    expect(readWebhookSecret({ GITHUB_WEBHOOK_SECRET: "secret" })).toBe("secret");
+    expect(readWebhookSecret({ GITHUB_WEBHOOK_SECRET: "" })).toBeNull();
+    expect(readWebhookSecret({})).toBeNull();
+  });
+});
+
+describe("readOwnProjectId", () => {
+  test("reads the project id and nothing when it is missing or empty", () => {
+    expect(readOwnProjectId({ VERCEL_PROJECT_ID: "prj_1" })).toBe("prj_1");
+    expect(readOwnProjectId({ VERCEL_PROJECT_ID: "" })).toBeNull();
+    expect(readOwnProjectId({})).toBeNull();
   });
 });

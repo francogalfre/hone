@@ -1,9 +1,12 @@
 import { z } from "zod";
 
 export class VercelRequestError extends Error {
-  constructor(message: string) {
+  readonly status: number | null;
+
+  constructor(message: string, status: number | null = null) {
     super(message);
     this.name = "VercelRequestError";
+    this.status = status;
   }
 }
 
@@ -21,6 +24,15 @@ export type ConnectProjectRequest = {
   teamId: string | null;
   honeUrl: string;
   honeToken: string;
+};
+
+export type VercelVariable = { key: string; value: string; type: "plain" | "sensitive" };
+
+export type WriteVariablesRequest = {
+  context: VercelContext;
+  projectId: string;
+  teamId: string | null;
+  variables: VercelVariable[];
 };
 
 export const teamSchema = z.object({ id: z.string(), slug: z.string(), name: z.string() });

@@ -1,6 +1,11 @@
 import type { ZodError } from "zod";
 
-import { environmentSchema, ingestTokenSchema, productionHostSchema } from "@/schemas/environment";
+import {
+  environmentSchema,
+  ingestTokenSchema,
+  productionHostSchema,
+  setupEnvironmentSchema,
+} from "@/schemas/environment";
 import type { DashboardEnvironment, EnvironmentSource } from "@/schemas/environment";
 
 export function readEnvironment(source: EnvironmentSource): DashboardEnvironment {
@@ -33,4 +38,30 @@ export function readHoneToken(source: EnvironmentSource): string | null {
   const parsed = ingestTokenSchema.safeParse(source.HONE_INGEST_TOKEN);
 
   return parsed.success ? parsed.data : null;
+}
+
+export function readWebhookSecret(source: EnvironmentSource): string | null {
+  const parsed = setupEnvironmentSchema.safeParse(source);
+
+  return parsed.success ? (parsed.data.GITHUB_WEBHOOK_SECRET ?? null) : null;
+}
+
+export function readOwnProjectId(source: EnvironmentSource): string | null {
+  const parsed = setupEnvironmentSchema.safeParse(source);
+
+  return parsed.success ? (parsed.data.VERCEL_PROJECT_ID ?? null) : null;
+}
+
+export function hasGithubCredentials(source: EnvironmentSource): boolean {
+  const parsed = setupEnvironmentSchema.safeParse(source);
+
+  if (!parsed.success) {
+    return false;
+  }
+
+  const { GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_WEBHOOK_SECRET } = parsed.data;
+
+  return [GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_WEBHOOK_SECRET].every(
+    (credential) => credential !== undefined,
+  );
 }

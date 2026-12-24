@@ -19,8 +19,20 @@ export const productionHostSchema = z
   .regex(PRODUCTION_HOST_PATTERN, "must be a host without scheme or path")
   .optional();
 
+const optionalTextSchema = z.string("must be text").min(1, "is empty").optional();
+
+const setupVariables = {
+  GITHUB_APP_ID: optionalTextSchema,
+  GITHUB_APP_PRIVATE_KEY: optionalTextSchema,
+  GITHUB_WEBHOOK_SECRET: optionalTextSchema,
+  VERCEL_PROJECT_ID: optionalTextSchema,
+};
+
+export const setupEnvironmentSchema = z.object(setupVariables);
+
 export const environmentSchema = z
   .object({
+    ...setupVariables,
     DATABASE_URL: requiredTextSchema,
     BLOB_READ_WRITE_TOKEN: requiredTextSchema,
     HONE_INGEST_TOKEN: ingestTokenSchema,
@@ -33,6 +45,10 @@ export const environmentSchema = z
     ingestToken: parsed.HONE_INGEST_TOKEN,
     password: parsed.HONE_PASSWORD,
     productionHost: parsed.VERCEL_PROJECT_PRODUCTION_URL,
+    githubAppId: parsed.GITHUB_APP_ID,
+    githubAppPrivateKey: parsed.GITHUB_APP_PRIVATE_KEY,
+    githubWebhookSecret: parsed.GITHUB_WEBHOOK_SECRET,
+    projectId: parsed.VERCEL_PROJECT_ID,
   }));
 
 export type DashboardEnvironment = z.output<typeof environmentSchema>;
