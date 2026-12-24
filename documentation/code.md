@@ -12,7 +12,7 @@ The goal: a stranger can read Hone in an afternoon. Long explicit names, small f
 ## Files and folders
 
 - **Every file and folder name is one lowercase word.** No hyphens, no underscores, no camelCase. Division happens through folders: `runs/list.ts`, not `runsList.ts`.
-- Exceptions are names a tool mandates: `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `next-env.d.ts`, `page.tsx`, `layout.tsx`, `route.ts`, `icon.svg`, `apple-icon.png`, `README.md`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`.
+- Exceptions are names a tool mandates: `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `next-env.d.ts`, `page.tsx`, `layout.tsx`, `route.ts`, `icon.png`, `apple-icon.png`, `README.md`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`.
 - **300 lines per file, maximum. Aim for under 150.** Lefthook rejects longer files. When a file grows, split it into a folder of one-word modules.
 - **One concept per module.** `stream.ts` exports the stream functions and their private helpers, nothing else.
 - **Organize by feature, then by role.** A feature is a folder. Inside it:
