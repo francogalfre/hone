@@ -52,11 +52,9 @@ All project documentation lives in `documentation/`. There is no other source of
 | skill | when |
 | --- | --- |
 | `ai-sdk` | any code that calls a model or reads AI SDK telemetry |
-| `sandbox` | the replay package |
-| `neon-postgres` | the database package and migrations |
+| `sandbox` | `packages/loop/replay` |
 | `turborepo` | `turbo.json`, package scripts, CI |
 | `vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines` | the dashboard |
-| `tdd` | any new behavior: test first |
-| `security-review`, `gha-security-review` | ingest, tokens, the GitHub App, workflows |
+| `security-review` | ingest, tokens, the GitHub App, workflows |
 | `caveman` | when the maintainer asks for short answers. Never for code, commits, docs or pull requests |
 | `find-skills` | before adding a skill |

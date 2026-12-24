@@ -12,7 +12,7 @@ How to write here:
 
 ## State
 
-- 2026-12-24: Scaffold only. The dashboard has a home page and `/api/health`. Every package folder has a README and no code yet.
+- 2026-12-24: Scaffold only. The dashboard has a home page and `/api/health`. The packages are `sdk`, `database`, `loop` and `configuration`; all but `configuration` hold only a README.
 
 ## Learned
 

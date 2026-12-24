@@ -23,7 +23,7 @@ Goal: add two lines to an AI SDK agent and see its runs in your own Hone.
 
 Done when:
 
-- [ ] `@hone/contracts` has the run and step schemas.
+- [ ] `@hone/sdk` has the span batch schema and `@hone/database` the run and step tables.
 - [ ] `@hone/sdk` sends AI SDK spans to `/api/ingest` with a token.
 - [ ] Runs are stored in Postgres and full traces in private Blob.
 - [ ] The dashboard lists runs and shows one run step by step.

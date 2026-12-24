@@ -3,10 +3,8 @@ description: Security boundaries for ingest, the SDK, the GitHub App, replays an
 paths:
   - "applications/dashboard/src/app/api/**"
   - "packages/sdk/**"
-  - "packages/github/**"
-  - "packages/replay/**"
-  - "packages/judge/**"
-  - "packages/optimizer/**"
+  - "applications/dashboard/src/github/**"
+  - "packages/loop/**"
   - ".github/workflows/**"
 ---
 
