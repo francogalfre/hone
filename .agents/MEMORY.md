@@ -23,6 +23,7 @@ How to write here:
 - 2026-12-24: OpenTelemetry packages stay on the 2.12 and 0.223 line, the peer range of `@vercel/otel`. Bun picks 3.x if left alone.
 - 2026-12-24: The maintainer's checkout may be in use by another session. Work in a git worktree next to it.
 - 2026-12-24: `@hone/blood` has no caller until #17. Its route must list `module/nearest.wasm` in `outputFileTracingIncludes`, never tried in a Next.js build.
+- 2026-12-24: The dashboard `src` is organized by layer (app, components, controllers, services, schemas, lib, utils). `app/connect/actions.ts` is the only `"use server"` file and wraps `controllers/connect.ts`. Tests mirror it, with shared fakes in `tests/support/`. Wiring of real collaborators lives in controllers (`createIngestCollaborators`, `openStoredRun`, `loadNewestRuns`), so `route.ts` and pages never import services.
 
 ## Open
 

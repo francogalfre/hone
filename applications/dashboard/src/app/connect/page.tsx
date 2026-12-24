@@ -1,10 +1,10 @@
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { Alert } from "@/connect/alert";
-import { ConnectFlow } from "@/connect/flow";
-import { MISSING_ADDRESS_MESSAGE } from "@/connect/messages";
-import { readHoneUrl } from "@/connect/read";
+import { Alert } from "@/app/connect/components/alert";
+import { ConnectFlow } from "@/app/connect/components/flow";
+import { MISSING_ADDRESS_MESSAGE } from "@/controllers/connect";
+import { readHoneUrl } from "@/lib/environment";
 
 export default async function ConnectPage(): Promise<ReactNode> {
   await connection();

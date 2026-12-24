@@ -2,8 +2,11 @@
 description: Security boundaries for ingest, the SDK, the GitHub App, replays and workflows
 paths:
   - "applications/dashboard/src/app/api/**"
+  - "applications/dashboard/src/controllers/**"
+  - "applications/dashboard/src/services/**"
+  - "applications/dashboard/src/lib/**"
+  - "applications/dashboard/src/proxy.ts"
   - "packages/sdk/**"
-  - "applications/dashboard/src/github/**"
   - "packages/loop/**"
   - ".github/workflows/**"
 ---

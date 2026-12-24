@@ -1,13 +1,12 @@
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { getDatabase } from "@/storage/database";
-import { parseCursor } from "@/runs/cursor";
-import { EmptyState } from "@/runs/empty";
-import { Header } from "@/runs/header";
-import { RunList } from "@/runs/list";
-import { loadRunPage } from "@/runs/newest";
-import { Pager } from "@/runs/pager";
+import { EmptyState } from "@/app/components/empty";
+import { RunList } from "@/app/components/list";
+import { Pager } from "@/app/components/pager";
+import { Header } from "@/components/header";
+import { loadNewestRuns } from "@/controllers/runs";
+import { parseCursor } from "@/utils/cursor";
 
 type HomePageProperties = {
   searchParams: Promise<{ before?: string | string[] }>;
@@ -18,7 +17,7 @@ export default async function HomePage(properties: HomePageProperties): Promise<
 
   const { before } = await properties.searchParams;
   const cursor = parseCursor(before);
-  const page = await loadRunPage(getDatabase(), cursor);
+  const page = await loadNewestRuns(cursor);
 
   if (page.rows.length === 0 && cursor === undefined) {
     return <EmptyState />;

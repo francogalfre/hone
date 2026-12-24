@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Header } from "@/runs/header";
-import { HOME_PATH } from "@/runs/limits";
+import { Header } from "@/components/header";
+import { HOME_PATH } from "@/lib/site";
 
 export default function RunNotFound(): ReactNode {
   return (
