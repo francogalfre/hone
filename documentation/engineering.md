@@ -60,6 +60,7 @@ applications/dashboard/   Next.js: dashboard, ingest API, nightly workflow, the 
 packages/sdk/             @hone/sdk, installed in the user's agent; owns the wire schema of the spans it sends
 packages/database/        Drizzle schema, migrations and the stored types
 packages/loop/            the nightly loop: judge/, failures/, optimizer/, replay/
+packages/blood/           numeric kernels in Blood, compiled to WebAssembly and checked in
 packages/configuration/   tsconfig base, Oxlint and Oxfmt configs
 examples/dentist/         the demo agent with a known bug
 tools/oxlint/anti-slop/   vendored Oxlint plugin
@@ -68,7 +69,7 @@ documentation/            the single source of truth
 
 A folder is an application when it is deployed, and a package when something else imports it. `@hone/sdk` is a package because users install it from npm.
 
-Dependencies go one way: `sdk` and `database`, then `loop`, then `applications/dashboard` and `examples`. A folder inside `loop` becomes its own package only when a second consumer needs it.
+Dependencies go one way: `sdk`, `database` and `blood`, then `loop`, then `applications/dashboard` and `examples`. A folder inside `loop` becomes its own package only when a second consumer needs it.
 
 ## Boundaries
 
@@ -102,3 +103,4 @@ Each decision has a date. Changing one means writing a new line, not editing the
 - **2026-12-24**: Blood is allowed for numeric work with no text crossing the boundary, compiled to WebAssembly with no imports. This narrows the earlier decision that kept it out of the core. The numbers are in [research.md](./research.md).
 - **2026-12-24**: Postgres through the Neon WebSocket pool, because a run and its steps are written in one transaction and the HTTP driver has none. A connection is used once and closed, because one that sat idle in a frozen function is dead when it wakes up.
 - **2026-12-24**: The bug of the dentist example lives in its instructions and tool texts, not in code, because Hone never changes code.
+- **2026-12-24**: `@hone/blood` holds the Blood kernels, so the compiler stays away from every other package. The binary is checked in with its SHA-256, because the Vercel build has no Blood toolchain.
