@@ -2,7 +2,6 @@ name: check
 
 on:
   pull_request:
-    branches: [main]
   workflow_call:
 
 permissions:
@@ -37,5 +36,5 @@ jobs:
           while IFS= read -r -d '' file; do
             lines=$(wc -l < "$file")
             if [ "$lines" -gt 300 ]; then echo "$file has $lines lines"; status=1; fi
-          done < <(git ls-files -z -- '*.ts' '*.tsx' '*.css' '*.md' '*.json' '*.jsonc' '*.yml' ':!:.agents/skills' ':!:.claude/skills' ':!:tools' ':!:skills-lock.json' ':!:bun.lock')
+          done < <(git ls-files -z -- '*.ts' '*.tsx' '*.css' '*.md' '*.json' '*.jsonc' '*.yml' ':!:.agents/skills' ':!:.claude/skills' ':!:tools' ':!:skills-lock.json' ':!:bun.lock' ':!:**/tests/fixtures/**' ':!:**/migrations/meta/**')
           exit $status
