@@ -15,13 +15,16 @@
     "format": "oxfmt --config packages/configuration/oxfmt.json --write applications packages examples",
     "check:format": "oxfmt --config packages/configuration/oxfmt.json --check applications packages examples",
     "check:types": "turbo run check:types",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "branding": "bun tools/branding/build.mjs branding"
   },
   "devDependencies": {
     "@hone/configuration": "workspace:*",
     "@oxlint/plugins": "1.98.0",
+    "@resvg/resvg-js": "2.6.2",
     "@types/bun": "1.4.5",
     "lefthook": "2.3.3",
+    "opentype.js": "1.3.4",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "turbo": "2.11.16",
