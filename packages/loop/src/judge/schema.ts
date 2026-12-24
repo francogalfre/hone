@@ -1,6 +1,8 @@
+import type { LanguageModel } from "ai";
 import { z } from "zod";
 
 import { SCORER_NAME_PATTERN, SINGLE_LINE_PATTERN } from "@hone/loop/judge/patterns";
+import type { RecordedRun } from "@hone/sdk/trace/schema";
 
 const MINIMUM_LABEL_COUNT = 2;
 
@@ -61,7 +63,38 @@ export const scorerDocumentSchema = z.strictObject({
   body: z.string().trim().min(1, "the rubric after the front matter must not be empty"),
 });
 
+export const judgeAnswerSchema = z.object({
+  reason: z.string().trim().min(1),
+  label: z.string(),
+});
+
 export type ScorerLabel = z.infer<typeof labelSchema>;
 export type ScorerFrontMatter = z.infer<typeof frontMatterSchema>;
 export type Scorer = ScorerFrontMatter & { fileName: string; rubric: string };
 export type ParseScorerRequest = { fileName: string; content: string };
+export type JudgeAnswer = z.infer<typeof judgeAnswerSchema>;
+export type JudgeRunRequest = { run: RecordedRun; scorer: Scorer; model: LanguageModel };
+export type JudgmentUsage = { inputTokens: number | null; outputTokens: number | null };
+export type Judgment = {
+  scorerName: string;
+  label: string;
+  score: number;
+  isPassing: boolean;
+  reason: string;
+  usage: JudgmentUsage;
+  modelId: string;
+};
+export type JudgeAnswerErrorDetails = {
+  scorerName: string;
+  runId: string;
+  problem: string;
+  usage: JudgmentUsage | null;
+};
+export type JudgeModelErrorDetails = {
+  scorerName: string;
+  runId: string;
+  failureName: string;
+  statusCode: number | null;
+  isRetryable: boolean | null;
+};
+export type ModelReply = { answer: JudgeAnswer; usage: JudgmentUsage; modelId: string };

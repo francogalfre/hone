@@ -1,0 +1,3 @@
+export const JUDGE_MAXIMUM_RETRIES = 2;
+
+export const JUDGE_MAXIMUM_OUTPUT_TOKENS = 1000;

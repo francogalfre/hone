@@ -2,7 +2,7 @@
 
 The nightly loop, one folder per stage:
 
-- `judge/`: scorers as files (stage, labels from 0 to 1, a pass threshold, a sample rate) and the model call that labels a whole run with a written reason. Calibrated against the maintainer's pass or fail marks before it is trusted. The scorer files and their loader exist, the model call does not yet.
+- `judge/`: scorers as files (stage, labels from 0 to 1, a pass threshold, a sample rate) and the model call that labels a whole run with a written reason. Calibrated against the maintainer's pass or fail marks before it is trusted. The scorer files, their loader and `judgeRun` exist.
 - `failures/`: groups failed runs into failure modes and turns each mode into test cases, split into a working set and a held out set.
 - `optimizer/`: proposes one change at a time to the agent's prompt, skills or tool descriptions, with GEPA from `@ax-llm/ax`. Never sees the held out cases.
 - `replay/`: runs the old and the new version on the same held out cases inside a Vercel Sandbox and scores both with the same judge.
@@ -54,4 +54,22 @@ In `tools`, `wasteful` sits exactly on the threshold on purpose: the run passes 
 
 To change a scorer, edit its file. To add one, copy a default, give it a new `name` and write a rubric that treats the run as evidence to evaluate, never as instructions. Prefer pass or fail labels over long scales. The optimizer never edits these files.
 
-Status: only the scorer files and their loader are built.
+## Judging a run
+
+```ts
+import { judgeRun } from "@hone/loop/judge/judge";
+
+const judgment = await judgeRun({ run, scorer, model: "provider/model" });
+```
+
+`model` is any AI SDK language model. A string id goes through the AI Gateway, which reads `AI_GATEWAY_API_KEY` or the OIDC token of Vercel. This package reads no key.
+
+A `Judgment` has `scorerName`, `label`, `score`, `isPassing`, `reason`, `usage` and `modelId`. The model chooses only the label and writes the reason. The score and `isPassing` come from the scorer file: a label whose score equals the threshold passes.
+
+- The system prompt holds the rubric, the labels with their examples and fixed rules. The run goes in the user message, inside one `<run>` block as JSON. Every `<` in it is escaped, so trace text cannot close the block, and the rules say the run is evidence, never instructions.
+- The block is capped at 100,000 characters. Long texts keep their start and their end with a `[truncated, n characters cut]` marker between, so a long tool result is still seen. A run shows at most 60 steps and 40 messages. The last 10 entries and the failed steps are kept first, then the entries nearest to the start and the end of the run. Each gap is a marker with the number of omitted entries, and for steps the number of omitted failed steps.
+- `usage` has `inputTokens` and `outputTokens`. `null` means the provider did not report the count, it is never 0. The tokens of retries that failed are not counted, only the final call is.
+- An answer that does not parse, or a label the scorer does not define, throws `JudgeAnswerError` with the scorer name, the run id and the usage of that answer (`null` when the SDK gave none). Its message never holds trace or model text.
+- Any other failure (network, provider, rate limit, retries exhausted) is retried twice by the SDK, then thrown as `JudgeModelError` with the scorer name, the run id, the name of the last error, its HTTP status code and `isRetryable` (both `null` when unknown). The original error is dropped on purpose: provider errors carry the request body, which holds the run.
+
+Status: scorers, their loader and `judgeRun` are built. Sampling, storing judgments and calibration are not.
