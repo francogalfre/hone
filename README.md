@@ -1,7 +1,7 @@
 <a id="readme-top"></a>
 
 <div align="center">
-  <img src="branding/icons/128.png" alt="The Hone mark: a whetstone with the Dagaz rune glowing in orange" width="96">
+  <img src="branding/icons/logo.png" alt="The Hone mark: a whetstone with the Dagaz rune glowing in orange" width="240">
 
   <h3 align="center">Hone</h3>
 

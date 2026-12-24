@@ -4,7 +4,7 @@ The look and voice of the dashboard, the README and pull requests written by Hon
 
 ## Brand
 
-The mark is the original image of a whetstone with the Dagaz rune, and the line is "Your agent gets sharper every night". Files, palette, type and rules live in [branding/README.md](../branding/README.md).
+The mark is the original PNG of a whetstone with the Dagaz rune, always shown as is on its transparent background, and the line is "Your agent gets sharper every night". Files, palette, type and rules live in [branding/README.md](../branding/README.md).
 
 ## Principles
 
