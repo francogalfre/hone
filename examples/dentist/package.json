@@ -1,0 +1,24 @@
+{
+  "name": "@hone/dentist",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check:types": "tsc --project tsconfig.json",
+    "start": "bun src/run.ts",
+    "test": "bun test ./tests"
+  },
+  "dependencies": {
+    "@hone/sdk": "workspace:*",
+    "ai": "7.1.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@hone/configuration": "workspace:*",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}

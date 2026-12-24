@@ -12,7 +12,7 @@ How to write here:
 
 ## State
 
-- 2026-12-24: Scaffold only. The dashboard has a home page and `/api/health`. The packages are `sdk`, `database`, `loop` and `configuration`; all but `configuration` hold only a README.
+- 2026-12-24: Phase 1 is built: `@hone/sdk`, `@hone/database`, ingest, the run screens, the connect screen and the dentist example. Never run on a real Vercel deployment, Neon, Blob or model yet: only with PGlite, a fake store and a mock model.
 
 ## Learned
 
@@ -20,7 +20,11 @@ How to write here:
 - 2026-12-24: Skills were installed with `npx skills add <source> -s <skill> -a codex --copy`. The skills.sh audit was skipped because GitHub rate limited the anonymous check; the files were read by hand before committing.
 
 - 2026-12-24: Brand files are generated: run `bun run branding` after changing `tools/branding/build.mjs`. The wordmark is Schibsted Grotesk converted to paths. The maintainer rejected a redrawn vector logo and a black tile: use `branding/source/stone.png` as is, on its transparent background.
+- 2026-12-24: OpenTelemetry packages stay on the 2.12 and 0.223 line, the peer range of `@vercel/otel`. Bun picks 3.x if left alone.
+- 2026-12-24: The maintainer's checkout may be in use by another session. Work in a git worktree next to it.
 
 ## Open
 
-- 2026-12-24: Nobody has checked whether AI SDK 7 telemetry carries every tool call argument and result Hone needs, or whether eve exposes the same hooks.
+- 2026-12-24: eve registers its own copy of `@ai-sdk/otel` and hides inputs and outputs in production by default. Whether `registerHone` works inside an eve project is untested.
+- 2026-12-24: The connect screen follows the Vercel REST docs but has not been tried with a real token. Vercel answers 403, not 401, to an invalid token.
+- 2026-12-24: A run over 4 MB after compaction is dropped by the SDK without a warning.
