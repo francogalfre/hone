@@ -1,0 +1,8 @@
+* text=auto eol=lf
+.agents/skills/** -text
+
+.agents/skills/** linguist-vendored
+.claude/skills/** linguist-vendored
+tools/** linguist-vendored
+
+bun.lock linguist-generated

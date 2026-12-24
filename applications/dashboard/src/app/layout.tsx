@@ -1,0 +1,21 @@
+import "@/styles/global.css";
+
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
+type RootLayoutProperties = {
+  children: ReactNode;
+};
+
+export const metadata: Metadata = {
+  title: "Hone",
+  description: "Your agent gets better every night, on your own Vercel.",
+};
+
+export default function RootLayout(properties: RootLayoutProperties): ReactNode {
+  return (
+    <html lang="en">
+      <body className="min-h-dvh font-sans antialiased">{properties.children}</body>
+    </html>
+  );
+}
