@@ -39,6 +39,20 @@
         "typescript": "7.0.2",
       },
     },
+    "examples/dentist": {
+      "name": "@hone/dentist",
+      "version": "0.0.0",
+      "dependencies": {
+        "@hone/sdk": "workspace:*",
+        "ai": "7.1.10",
+        "zod": "4.6.7",
+      },
+      "devDependencies": {
+        "@hone/configuration": "workspace:*",
+        "@types/bun": "1.4.5",
+        "typescript": "7.0.2",
+      },
+    },
     "packages/configuration": {
       "name": "@hone/configuration",
       "version": "0.0.0",
@@ -159,6 +173,8 @@
     "@hone/dashboard": ["@hone/dashboard@workspace:applications/dashboard"],
 
     "@hone/database": ["@hone/database@workspace:packages/database"],
+
+    "@hone/dentist": ["@hone/dentist@workspace:examples/dentist"],
 
     "@hone/sdk": ["@hone/sdk@workspace:packages/sdk"],
 
