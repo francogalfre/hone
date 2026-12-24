@@ -1,0 +1,298 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [{ "key": "service.name", "value": { "stringValue": "dentist-agent" } }],
+        "droppedAttributesCount": 0
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "hone" },
+          "spans": [
+            {
+              "traceId": "cea6fa41159e79db2b0ece61280f9d5a",
+              "spanId": "8222fb134812ec07",
+              "parentSpanId": "4da1e1a2dfb86aaa",
+              "name": "chat mock-model-id",
+              "kind": 3,
+              "startTimeUnixNano": "1798130347712000000",
+              "endTimeUnixNano": "1798130347712197438",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+                {
+                  "key": "gen_ai.system_instructions",
+                  "value": {
+                    "stringValue": "[{\"type\":\"text\",\"content\":\"You are the scheduling assistant of a dental clinic.\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"When is Ana's appointment on friday?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.definitions",
+                  "value": {
+                    "stringValue": "[{\"type\":\"function\",\"name\":\"lookupAppointment\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"patient\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"}},\"required\":[\"patient\",\"day\"],\"additionalProperties\":false},\"description\":\"Find an appointment for a patient\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.client.operation.duration",
+                  "value": { "doubleValue": 0.00011966300000000273 }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": { "arrayValue": { "values": [{ "stringValue": "tool-calls" }] } }
+                },
+                {
+                  "key": "gen_ai.response.id",
+                  "value": { "stringValue": "aitxt-I2iC55vczzxskZdTg5jo5w8Y" }
+                },
+                { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 20 } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 8 } },
+                { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+                { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}],\"finish_reason\":\"tool_call\"}]"
+                  }
+                },
+                { "key": "ai.usage.inputTokenDetails.noCacheTokens", "value": { "intValue": 20 } },
+                { "key": "ai.usage.outputTokenDetails.textTokens", "value": { "intValue": 8 } },
+                { "key": "ai.usage.outputTokenDetails.reasoningTokens", "value": { "intValue": 0 } }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": { "code": 0 },
+              "links": [],
+              "droppedLinksCount": 0,
+              "flags": 257
+            },
+            {
+              "traceId": "cea6fa41159e79db2b0ece61280f9d5a",
+              "spanId": "6b49579426514219",
+              "parentSpanId": "4da1e1a2dfb86aaa",
+              "name": "execute_tool lookupAppointment",
+              "kind": 1,
+              "startTimeUnixNano": "1798130347712000000",
+              "endTimeUnixNano": "1798130347712376632",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "lookupAppointment" } },
+                { "key": "gen_ai.tool.call.id", "value": { "stringValue": "call_1" } },
+                { "key": "gen_ai.tool.type", "value": { "stringValue": "function" } },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": { "stringValue": "{\"patient\":\"Ana\",\"day\":\"friday\"}" }
+                },
+                {
+                  "key": "gen_ai.execute_tool.duration",
+                  "value": { "doubleValue": 0.00007244500000001608 }
+                }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [
+                {
+                  "attributes": [
+                    { "key": "exception.type", "value": { "stringValue": "Error" } },
+                    {
+                      "key": "exception.message",
+                      "value": { "stringValue": "calendar backend down" }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "Error: calendar backend down\n    at execute (/agent/lib.ts:81:31)\n    at executeTool (/agent/node_modules/@ai-sdk/provider-utils/dist/index.js:5745:22)\n    at <anonymous> (/agent/node_modules/ai/dist/index.js:503:25)\n    at <anonymous> (/agent/node_modules/ai/dist/default-stop-condition-DdAGFupf.js:3451:17)\n    at <anonymous> (/agent/node_modules/ai/dist/index.js:485:11)\n    at processTicksAndRejections (native:7:39)"
+                      }
+                    }
+                  ],
+                  "name": "exception",
+                  "timeUnixNano": "1798130347712344342",
+                  "droppedAttributesCount": 0
+                }
+              ],
+              "droppedEventsCount": 0,
+              "status": { "code": 2, "message": "calendar backend down" },
+              "links": [],
+              "droppedLinksCount": 0,
+              "flags": 257
+            },
+            {
+              "traceId": "cea6fa41159e79db2b0ece61280f9d5a",
+              "spanId": "4da1e1a2dfb86aaa",
+              "parentSpanId": "192a6b4587f4eb9e",
+              "name": "step 1",
+              "kind": 1,
+              "startTimeUnixNano": "1798130347712000000",
+              "endTimeUnixNano": "1798130347712863910",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } },
+                {
+                  "key": "ai.prompt.toolChoice",
+                  "value": { "stringValue": "{\"type\":\"auto\"}" }
+                },
+                { "key": "ai.usage.inputTokenDetails.noCacheTokens", "value": { "intValue": 20 } },
+                { "key": "ai.usage.outputTokenDetails.textTokens", "value": { "intValue": 8 } },
+                { "key": "ai.usage.outputTokenDetails.reasoningTokens", "value": { "intValue": 0 } }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": { "code": 0 },
+              "links": [],
+              "droppedLinksCount": 0,
+              "flags": 257
+            },
+            {
+              "traceId": "cea6fa41159e79db2b0ece61280f9d5a",
+              "spanId": "c93d1485ead69cee",
+              "parentSpanId": "800105ff4a75d354",
+              "name": "chat mock-model-id",
+              "kind": 3,
+              "startTimeUnixNano": "1798130347713000000",
+              "endTimeUnixNano": "1798130347713132858",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+                {
+                  "key": "gen_ai.system_instructions",
+                  "value": {
+                    "stringValue": "[{\"type\":\"text\",\"content\":\"You are the scheduling assistant of a dental clinic.\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"When is Ana's appointment on friday?\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}]},{\"role\":\"tool\",\"parts\":[{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":\"Error: calendar backend down\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.definitions",
+                  "value": {
+                    "stringValue": "[{\"type\":\"function\",\"name\":\"lookupAppointment\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"patient\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"}},\"required\":[\"patient\",\"day\"],\"additionalProperties\":false},\"description\":\"Find an appointment for a patient\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.client.operation.duration",
+                  "value": { "doubleValue": 0.00010301200000000676 }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": { "arrayValue": { "values": [{ "stringValue": "stop" }] } }
+                },
+                {
+                  "key": "gen_ai.response.id",
+                  "value": { "stringValue": "aitxt-pV4Yt395gjzeUT53B0Wz7nDi" }
+                },
+                { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 40 } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 12 } },
+                { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+                { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Ana has a cleaning on friday at 10:00.\"}],\"finish_reason\":\"stop\"}]"
+                  }
+                },
+                { "key": "ai.usage.inputTokenDetails.noCacheTokens", "value": { "intValue": 40 } },
+                { "key": "ai.usage.outputTokenDetails.textTokens", "value": { "intValue": 12 } },
+                { "key": "ai.usage.outputTokenDetails.reasoningTokens", "value": { "intValue": 0 } }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": { "code": 0 },
+              "links": [],
+              "droppedLinksCount": 0,
+              "flags": 257
+            },
+            {
+              "traceId": "cea6fa41159e79db2b0ece61280f9d5a",
+              "spanId": "800105ff4a75d354",
+              "parentSpanId": "192a6b4587f4eb9e",
+              "name": "step 2",
+              "kind": 1,
+              "startTimeUnixNano": "1798130347713000000",
+              "endTimeUnixNano": "1798130347713251108",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } },
+                {
+                  "key": "ai.prompt.toolChoice",
+                  "value": { "stringValue": "{\"type\":\"auto\"}" }
+                },
+                { "key": "ai.usage.inputTokenDetails.noCacheTokens", "value": { "intValue": 40 } },
+                { "key": "ai.usage.outputTokenDetails.textTokens", "value": { "intValue": 12 } },
+                { "key": "ai.usage.outputTokenDetails.reasoningTokens", "value": { "intValue": 0 } }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": { "code": 0 },
+              "links": [],
+              "droppedLinksCount": 0,
+              "flags": 257
+            },
+            {
+              "traceId": "cea6fa41159e79db2b0ece61280f9d5a",
+              "spanId": "192a6b4587f4eb9e",
+              "name": "invoke_agent mock-model-id",
+              "kind": 1,
+              "startTimeUnixNano": "1798130347712000000",
+              "endTimeUnixNano": "1798130347713605212",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+                { "key": "gen_ai.agent.name", "value": { "stringValue": "dentist-agent" } },
+                {
+                  "key": "gen_ai.system_instructions",
+                  "value": {
+                    "stringValue": "[{\"type\":\"text\",\"content\":\"You are the scheduling assistant of a dental clinic.\"}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.input.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"When is Ana's appointment on friday?\"}]}]"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": { "arrayValue": { "values": [{ "stringValue": "stop" }] } }
+                },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 60 } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 20 } },
+                { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+                { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+                {
+                  "key": "gen_ai.output.messages",
+                  "value": {
+                    "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}},{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":\"Error: calendar backend down\"},{\"type\":\"text\",\"content\":\"Ana has a cleaning on friday at 10:00.\"}],\"finish_reason\":\"stop\"}]"
+                  }
+                },
+                { "key": "ai.usage.inputTokenDetails.noCacheTokens", "value": { "intValue": 60 } },
+                { "key": "ai.usage.outputTokenDetails.textTokens", "value": { "intValue": 20 } },
+                { "key": "ai.usage.outputTokenDetails.reasoningTokens", "value": { "intValue": 0 } }
+              ],
+              "droppedAttributesCount": 0,
+              "events": [],
+              "droppedEventsCount": 0,
+              "status": { "code": 0 },
+              "links": [],
+              "droppedLinksCount": 0,
+              "flags": 257
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
