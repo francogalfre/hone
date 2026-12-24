@@ -1,0 +1,31 @@
+{
+  "name": "hone",
+  "private": true,
+  "workspaces": [
+    "applications/*",
+    "packages/*",
+    "examples/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "oxlint --config packages/configuration/oxlint.json --deny-warnings applications packages examples",
+    "format": "oxfmt --config packages/configuration/oxfmt.json --write applications packages examples",
+    "check:format": "oxfmt --config packages/configuration/oxfmt.json --check applications packages examples",
+    "check:types": "turbo run check:types",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@hone/configuration": "workspace:*",
+    "@oxlint/plugins": "1.98.0",
+    "@types/bun": "1.4.5",
+    "lefthook": "2.3.3",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "turbo": "2.11.16",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "bun@1.4.5"
+}
