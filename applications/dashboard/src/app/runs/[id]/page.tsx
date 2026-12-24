@@ -1,18 +1,14 @@
-import { findRun } from "@hone/database/runs/find";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { readEnvironment } from "@/environment/read";
-import { Header } from "@/runs/header";
-import { Instructions } from "@/runs/instructions";
-import { Messages } from "@/runs/messages";
-import { TraceMissing } from "@/runs/missing";
-import { openRun } from "@/runs/open";
-import { Steps } from "@/runs/steps";
-import { Summary } from "@/runs/summary";
-import { createBlobStorage } from "@/storage/blob";
-import { getDatabase } from "@/storage/database";
+import { Instructions } from "@/app/runs/[id]/components/instructions";
+import { Messages } from "@/app/runs/[id]/components/messages";
+import { TraceMissing } from "@/app/runs/[id]/components/missing";
+import { Steps } from "@/app/runs/[id]/components/steps";
+import { Summary } from "@/app/runs/[id]/components/summary";
+import { Header } from "@/components/header";
+import { openStoredRun } from "@/controllers/runs";
 
 type RunPageProperties = {
   params: Promise<{ id: string }>;
@@ -22,12 +18,7 @@ export default async function RunPage(properties: RunPageProperties): Promise<Re
   await connection();
 
   const { id } = await properties.params;
-  const storage = createBlobStorage(readEnvironment(process.env).blobReadWriteToken);
-  const opened = await openRun({
-    id,
-    findRow: (runId) => findRun(getDatabase(), runId),
-    loadTrace: storage.loadTrace,
-  });
+  const opened = await openStoredRun(id);
 
   if (opened === undefined) {
     notFound();

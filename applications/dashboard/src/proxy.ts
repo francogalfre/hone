@@ -1,7 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
 
-import { decideAccess } from "@/access/decide";
-import { respondToDecision } from "@/access/respond";
+import { decideAccess, respondToDecision } from "@/lib/access";
 
 export function proxy(request: NextRequest): NextResponse {
   const decision = decideAccess({

@@ -25,6 +25,7 @@ How to write here:
 - 2026-12-24: `@hone/blood` has no caller until #17. Its route must list `module/nearest.wasm` in `outputFileTracingIncludes`, never tried in a Next.js build.
 - 2026-12-24: Scorer files are in `packages/loop/scorers/`, parsed by `parseScorer` and `loadScorers` in `packages/loop/src/judge`. The judge model call (issue #13) must wrap the run in quotes as data and parse the label with Zod against the scorer's label names.
 - 2026-12-24: Judge tests use `MockLanguageModelV4` from `ai/test`. With `Output.object`, an unparsable answer throws `NoObjectGeneratedError` carrying `usage`; `judgeRun` wraps it in `JudgeAnswerError`.
+- 2026-12-24: The dashboard `src` is organized by layer (app, components, controllers, services, schemas, lib, utils). `app/connect/actions.ts` is the only `"use server"` file and wraps `controllers/connect.ts`. Tests mirror it, with shared fakes in `tests/support/`. Wiring of real collaborators lives in controllers (`createIngestCollaborators`, `openStoredRun`, `loadNewestRuns`), so `route.ts` and pages never import services.
 
 ## Open
 
