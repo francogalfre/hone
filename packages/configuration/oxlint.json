@@ -55,6 +55,7 @@
     {
       "files": [
         "**/next.config.ts",
+        "**/drizzle.config.ts",
         "**/postcss.config.mjs",
         "**/src/app/**/page.tsx",
         "**/src/app/**/layout.tsx",

@@ -1,31 +1,39 @@
-import Image from "next/image";
+import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { STONE_IMAGE } from "@/app/stone";
+import { EmptyState } from "@/app/components/empty";
+import { RunList } from "@/app/components/list";
+import { Pager } from "@/app/components/pager";
+import { Header } from "@/components/header";
+import { loadNewestRuns } from "@/controllers/runs";
+import { parseCursor } from "@/utils/cursor";
 
-export default function HomePage(): ReactNode {
+type HomePageProperties = {
+  searchParams: Promise<{ before?: string | string[] }>;
+};
+
+export default async function HomePage(properties: HomePageProperties): Promise<ReactNode> {
+  await connection();
+
+  const { before } = await properties.searchParams;
+  const cursor = parseCursor(before);
+  const page = await loadNewestRuns(cursor);
+
+  if (page.rows.length === 0 && cursor === undefined) {
+    return <EmptyState />;
+  }
+
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-6 px-6 text-center">
-      <Image
-        src={STONE_IMAGE.path}
-        alt={STONE_IMAGE.description}
-        width={STONE_IMAGE.widthInPixels}
-        height={STONE_IMAGE.heightInPixels}
-        priority
-      />
+    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-10 px-6 py-10">
+      <Header />
 
-      <h1 className="text-5xl font-medium tracking-tight">
-        Your agent gets <span className="text-gray">sharper every night.</span>
+      <h1 className="text-4xl font-medium tracking-tight">
+        Runs <span className="text-gray">of your agent.</span>
       </h1>
 
-      <p className="text-lg text-muted">
-        Hone reads your agent&apos;s traces, finds where it fails, proves a fix on real cases and
-        opens a pull request.
-      </p>
+      <RunList rows={page.rows} />
 
-      <p className="font-mono text-sm text-gray">
-        No traces yet. Add Hone to your agent to send the first one.
-      </p>
+      <Pager isFirstPage={cursor === undefined} olderCursor={page.olderCursor} />
     </main>
   );
 }

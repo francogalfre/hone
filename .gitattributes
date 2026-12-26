@@ -6,3 +6,4 @@
 tools/** linguist-vendored
 
 bun.lock linguist-generated
+*.wasm binary

@@ -1,0 +1,589 @@
+[
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "063bb8bd4fac1016",
+    "parentSpanId": "4c929a7e90faae34",
+    "name": "chat mock-model-id",
+    "kind": 3,
+    "startTimeUnixNano": "1798130399594000000",
+    "endTimeUnixNano": "1798130399597904968",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      {
+        "key": "gen_ai.system_instructions",
+        "value": { "stringValue": "[{\"type\":\"text\",\"content\":\"sys\"}]" }
+      },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]}]"
+        }
+      },
+      {
+        "key": "gen_ai.tool.definitions",
+        "value": {
+          "stringValue": "[{\"type\":\"function\",\"name\":\"lookupAppointment\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"patient\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"}},\"required\":[\"patient\",\"day\"],\"additionalProperties\":false},\"description\":\"x\"}]"
+        }
+      },
+      {
+        "key": "gen_ai.client.operation.duration",
+        "value": { "doubleValue": 0.001224299000000002 }
+      },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "tool-calls" }] } }
+      },
+      { "key": "gen_ai.response.id", "value": { "stringValue": "aitxt-fL7tALbm5XxImRDEIVetk3Aa" } },
+      { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 20 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 8 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}],\"finish_reason\":\"tool_call\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "65a0385f8e18a62c",
+    "parentSpanId": "332aae109e8e77cd",
+    "name": "chat mock-model-id",
+    "kind": 3,
+    "startTimeUnixNano": "1798130399600000000",
+    "endTimeUnixNano": "1798130399600460928",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"sub\"}]}]"
+        }
+      },
+      {
+        "key": "gen_ai.client.operation.duration",
+        "value": { "doubleValue": 0.00014384799999999132 }
+      },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "tool-calls" }] } }
+      },
+      { "key": "gen_ai.response.id", "value": { "stringValue": "aitxt-LmiOEhFtLFE8vWA4iwvE5LQA" } },
+      { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 20 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 8 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}],\"finish_reason\":\"tool_call\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "332aae109e8e77cd",
+    "parentSpanId": "458c28bb171972fb",
+    "name": "step 1",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399600000000",
+    "endTimeUnixNano": "1798130399601452854",
+    "attributes": [{ "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } }],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "458c28bb171972fb",
+    "parentSpanId": "400ebdcc1dc72e39",
+    "name": "invoke_agent mock-model-id",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399600000000",
+    "endTimeUnixNano": "1798130399602291955",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.agent.name", "value": { "stringValue": "subagent" } },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"sub\"}]}]"
+        }
+      },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "tool-calls" }] } }
+      },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 20 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 8 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}},{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":\"AI_NoSuchToolError: Model tried to call unavailable tool 'lookupAppointment'. No tools are available.\"}],\"finish_reason\":\"tool_call\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "400ebdcc1dc72e39",
+    "parentSpanId": "4c929a7e90faae34",
+    "name": "execute_tool lookupAppointment",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399599000000",
+    "endTimeUnixNano": "1798130399602459148",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+      { "key": "gen_ai.tool.name", "value": { "stringValue": "lookupAppointment" } },
+      { "key": "gen_ai.tool.call.id", "value": { "stringValue": "call_1" } },
+      { "key": "gen_ai.tool.type", "value": { "stringValue": "function" } },
+      {
+        "key": "gen_ai.tool.call.arguments",
+        "value": { "stringValue": "{\"patient\":\"Ana\",\"day\":\"friday\"}" }
+      },
+      { "key": "gen_ai.execute_tool.duration", "value": { "doubleValue": 0.0030288070000000005 } },
+      {
+        "key": "gen_ai.tool.call.result",
+        "value": { "stringValue": "{\"ok\":true,\"nested\":\"\"}" }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "4c929a7e90faae34",
+    "parentSpanId": "8f4ac87d9bc37a41",
+    "name": "step 1",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399594000000",
+    "endTimeUnixNano": "1798130399603067336",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } },
+      { "key": "ai.settings.context.conversationId", "value": { "stringValue": "conv_42" } }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "42b8076afbfaa3b8",
+    "parentSpanId": "08c40a8ce543d4be",
+    "name": "chat mock-model-id",
+    "kind": 3,
+    "startTimeUnixNano": "1798130399603000000",
+    "endTimeUnixNano": "1798130399603193991",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      {
+        "key": "gen_ai.system_instructions",
+        "value": { "stringValue": "[{\"type\":\"text\",\"content\":\"sys\"}]" }
+      },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}]},{\"role\":\"tool\",\"parts\":[{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":{\"ok\":true,\"nested\":\"\"}}]}]"
+        }
+      },
+      {
+        "key": "gen_ai.tool.definitions",
+        "value": {
+          "stringValue": "[{\"type\":\"function\",\"name\":\"lookupAppointment\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"patient\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"}},\"required\":[\"patient\",\"day\"],\"additionalProperties\":false},\"description\":\"x\"}]"
+        }
+      },
+      {
+        "key": "gen_ai.client.operation.duration",
+        "value": { "doubleValue": 0.00026564500000000635 }
+      },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "stop" }] } }
+      },
+      { "key": "gen_ai.response.id", "value": { "stringValue": "aitxt-3viqVrvhfyYF8wQ1YgPp7ubc" } },
+      { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 40 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 12 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Ana has a cleaning on friday at 10:00.\"}],\"finish_reason\":\"stop\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "08c40a8ce543d4be",
+    "parentSpanId": "8f4ac87d9bc37a41",
+    "name": "step 2",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399603000000",
+    "endTimeUnixNano": "1798130399603518295",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } },
+      { "key": "ai.settings.context.conversationId", "value": { "stringValue": "conv_42" } }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "c4b6fb599134d89800c66b3526a78631",
+    "spanId": "8f4ac87d9bc37a41",
+    "parentSpanId": "3d16f96845115acb",
+    "name": "invoke_agent mock-model-id",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399589000000",
+    "endTimeUnixNano": "1798130399603699308",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.agent.name", "value": { "stringValue": "dentist-agent" } },
+      {
+        "key": "gen_ai.system_instructions",
+        "value": { "stringValue": "[{\"type\":\"text\",\"content\":\"sys\"}]" }
+      },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]}]"
+        }
+      },
+      { "key": "ai.settings.context.conversationId", "value": { "stringValue": "conv_42" } },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "stop" }] } }
+      },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 60 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 20 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}},{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":{\"ok\":true,\"nested\":\"\"}},{\"type\":\"text\",\"content\":\"Ana has a cleaning on friday at 10:00.\"}],\"finish_reason\":\"stop\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "d5e1d3b4690bb55074cb19a78178ec8b",
+    "spanId": "0e0893c40168bd83",
+    "parentSpanId": "4ce2ff5d071651d3",
+    "name": "chat mock-model-id",
+    "kind": 3,
+    "startTimeUnixNano": "1798130399605000000",
+    "endTimeUnixNano": "1798130399605287946",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      {
+        "key": "gen_ai.system_instructions",
+        "value": { "stringValue": "[{\"type\":\"text\",\"content\":\"sys\"}]" }
+      },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"ok\"}]},{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"again\"}]}]"
+        }
+      },
+      {
+        "key": "gen_ai.tool.definitions",
+        "value": {
+          "stringValue": "[{\"type\":\"function\",\"name\":\"lookupAppointment\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"patient\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"}},\"required\":[\"patient\",\"day\"],\"additionalProperties\":false},\"description\":\"Find an appointment for a patient\"}]"
+        }
+      },
+      {
+        "key": "gen_ai.client.operation.duration",
+        "value": { "doubleValue": 0.00018086700000000632 }
+      },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "tool-calls" }] } }
+      },
+      { "key": "gen_ai.response.id", "value": { "stringValue": "aitxt-2JL74SEu2QGe1e9OEnEYcSWu" } },
+      { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 20 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 8 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}],\"finish_reason\":\"tool_call\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "d5e1d3b4690bb55074cb19a78178ec8b",
+    "spanId": "e4428e2dc6896543",
+    "parentSpanId": "4ce2ff5d071651d3",
+    "name": "execute_tool lookupAppointment",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399605000000",
+    "endTimeUnixNano": "1798130399605152003",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+      { "key": "gen_ai.tool.name", "value": { "stringValue": "lookupAppointment" } },
+      { "key": "gen_ai.tool.call.id", "value": { "stringValue": "call_1" } },
+      { "key": "gen_ai.tool.type", "value": { "stringValue": "function" } },
+      {
+        "key": "gen_ai.tool.call.arguments",
+        "value": { "stringValue": "{\"patient\":\"Ana\",\"day\":\"friday\"}" }
+      },
+      { "key": "gen_ai.execute_tool.duration", "value": { "doubleValue": 0.00006115399999998771 } },
+      {
+        "key": "gen_ai.tool.call.result",
+        "value": {
+          "stringValue": "{\"patient\":\"Ana\",\"day\":\"friday\",\"time\":\"10:00\",\"kind\":\"cleaning\"}"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "d5e1d3b4690bb55074cb19a78178ec8b",
+    "spanId": "4ce2ff5d071651d3",
+    "parentSpanId": "dea50b856b8759d3",
+    "name": "step 1",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399605000000",
+    "endTimeUnixNano": "1798130399605881300",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } },
+      { "key": "ai.settings.context.conversationId", "value": { "stringValue": "conv_42" } }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "d5e1d3b4690bb55074cb19a78178ec8b",
+    "spanId": "cedf895597a53fb4",
+    "parentSpanId": "d6e49fd8b180e6d3",
+    "name": "chat mock-model-id",
+    "kind": 3,
+    "startTimeUnixNano": "1798130399606000000",
+    "endTimeUnixNano": "1798130399606244475",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      {
+        "key": "gen_ai.system_instructions",
+        "value": { "stringValue": "[{\"type\":\"text\",\"content\":\"sys\"}]" }
+      },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"ok\"}]},{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"again\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}}]},{\"role\":\"tool\",\"parts\":[{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":{\"patient\":\"Ana\",\"day\":\"friday\",\"time\":\"10:00\",\"kind\":\"cleaning\"}}]}]"
+        }
+      },
+      {
+        "key": "gen_ai.tool.definitions",
+        "value": {
+          "stringValue": "[{\"type\":\"function\",\"name\":\"lookupAppointment\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"patient\":{\"type\":\"string\"},\"day\":{\"type\":\"string\"}},\"required\":[\"patient\",\"day\"],\"additionalProperties\":false},\"description\":\"Find an appointment for a patient\"}]"
+        }
+      },
+      {
+        "key": "gen_ai.client.operation.duration",
+        "value": { "doubleValue": 0.00016864400000000045 }
+      },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "stop" }] } }
+      },
+      { "key": "gen_ai.response.id", "value": { "stringValue": "aitxt-R0pwFjFACifqEuZVY05bdjA9" } },
+      { "key": "gen_ai.response.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 40 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 12 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"Ana has a cleaning on friday at 10:00.\"}],\"finish_reason\":\"stop\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "d5e1d3b4690bb55074cb19a78178ec8b",
+    "spanId": "d6e49fd8b180e6d3",
+    "parentSpanId": "dea50b856b8759d3",
+    "name": "step 2",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399606000000",
+    "endTimeUnixNano": "1798130399606428247",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "agent_step" } },
+      { "key": "ai.settings.context.conversationId", "value": { "stringValue": "conv_42" } }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  },
+  {
+    "traceId": "d5e1d3b4690bb55074cb19a78178ec8b",
+    "spanId": "dea50b856b8759d3",
+    "parentSpanId": "0b2d3b7e216deb59",
+    "name": "invoke_agent mock-model-id",
+    "kind": 1,
+    "startTimeUnixNano": "1798130399604000000",
+    "endTimeUnixNano": "1798130399605991627",
+    "attributes": [
+      { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+      { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-provider" } },
+      { "key": "gen_ai.request.model", "value": { "stringValue": "mock-model-id" } },
+      { "key": "gen_ai.agent.name", "value": { "stringValue": "dentist-agent" } },
+      {
+        "key": "gen_ai.system_instructions",
+        "value": { "stringValue": "[{\"type\":\"text\",\"content\":\"sys\"}]" }
+      },
+      {
+        "key": "gen_ai.input.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"ok\"}]},{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"again\"}]}]"
+        }
+      },
+      { "key": "ai.settings.context.conversationId", "value": { "stringValue": "conv_42" } },
+      {
+        "key": "gen_ai.response.finish_reasons",
+        "value": { "arrayValue": { "values": [{ "stringValue": "stop" }] } }
+      },
+      { "key": "gen_ai.usage.input_tokens", "value": { "intValue": 60 } },
+      { "key": "gen_ai.usage.output_tokens", "value": { "intValue": 20 } },
+      { "key": "gen_ai.usage.cache_read.input_tokens", "value": { "intValue": 0 } },
+      { "key": "gen_ai.usage.cache_creation.input_tokens", "value": { "intValue": 0 } },
+      {
+        "key": "gen_ai.output.messages",
+        "value": {
+          "stringValue": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"call_1\",\"name\":\"lookupAppointment\",\"arguments\":{\"patient\":\"Ana\",\"day\":\"friday\"}},{\"type\":\"tool_call_response\",\"id\":\"call_1\",\"response\":{\"patient\":\"Ana\",\"day\":\"friday\",\"time\":\"10:00\",\"kind\":\"cleaning\"}},{\"type\":\"text\",\"content\":\"Ana has a cleaning on friday at 10:00.\"}],\"finish_reason\":\"stop\"}]"
+        }
+      }
+    ],
+    "droppedAttributesCount": 0,
+    "events": [],
+    "droppedEventsCount": 0,
+    "status": { "code": 0 },
+    "links": [],
+    "droppedLinksCount": 0,
+    "flags": 257,
+    "scope": "hone"
+  }
+]

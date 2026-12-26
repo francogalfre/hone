@@ -15,7 +15,7 @@ Full rules: `documentation/code.md`. The ones broken most often:
 - Imports through the package name or `@/`, never `./` or `../`. `import type` for types.
 - Parameters typed by a named type, never an inline object literal.
 - One lowercase word per file and folder. Split by folder, not by file name. Under 300 lines.
-- Types and Zod schemas in the feature's `schema.ts`, behavior in its own module.
+- Packages: types and Zod schemas in the feature's `schema.ts`, behavior in its own module. Applications: types and Zod schemas in `src/schemas/<domain>.ts`.
 - Parse anything external with Zod at the boundary.
 - A blank line between each logical step of a function.
 - Tests in `tests/` mirror `src/`. No module mocking: pass a fake through the real interface.

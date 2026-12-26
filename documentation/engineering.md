@@ -57,9 +57,18 @@ Versions are pinned in each `package.json`. `bunfig.toml` refuses packages publi
 .claude/                  Claude Code entry point and symlinks into .agents
 .github/                  workflows, templates, CODEOWNERS, Dependabot
 applications/dashboard/   Next.js: dashboard, ingest API, nightly workflow, the GitHub App. The thing users deploy
+  src/app/                  routes, each page with its own components/ and actions.ts
+  src/components/           components used by two or more pages
+  src/controllers/          one module per use case: ingest, connect, runs, judging, nightly
+  src/workflows/            the nightly Workflow SDK workflow and its steps
+  src/services/             the outside: Vercel API, Blob, database
+  src/schemas/              Zod schemas and types, one module per domain
+  src/lib/                  environment, access control, ingest wire protocol, site constants
+  src/utils/                pure helpers: format, cursor, compare
 packages/sdk/             @hone/sdk, installed in the user's agent; owns the wire schema of the spans it sends
 packages/database/        Drizzle schema, migrations and the stored types
 packages/loop/            the nightly loop: judge/, failures/, optimizer/, replay/
+packages/blood/           numeric kernels in Blood, compiled to WebAssembly and checked in
 packages/configuration/   tsconfig base, Oxlint and Oxfmt configs
 examples/dentist/         the demo agent with a known bug
 tools/oxlint/anti-slop/   vendored Oxlint plugin
@@ -68,7 +77,7 @@ documentation/            the single source of truth
 
 A folder is an application when it is deployed, and a package when something else imports it. `@hone/sdk` is a package because users install it from npm.
 
-Dependencies go one way: `sdk` and `database`, then `loop`, then `applications/dashboard` and `examples`. A folder inside `loop` becomes its own package only when a second consumer needs it.
+Dependencies go one way: `sdk`, `database` and `blood`, then `loop`, then `applications/dashboard` and `examples`. A folder inside `loop` becomes its own package only when a second consumer needs it.
 
 ## Boundaries
 
@@ -102,4 +111,16 @@ Each decision has a date. Changing one means writing a new line, not editing the
 - **2026-12-24**: Blood is allowed for numeric work with no text crossing the boundary, compiled to WebAssembly with no imports. This narrows the earlier decision that kept it out of the core. The numbers are in [research.md](./research.md).
 - **2026-12-24**: Postgres through the Neon WebSocket pool, because a run and its steps are written in one transaction and the HTTP driver has none. A connection is used once and closed, because one that sat idle in a frozen function is dead when it wakes up.
 - **2026-12-24**: The bug of the dentist example lives in its instructions and tool texts, not in code, because Hone never changes code.
+- **2026-12-24**: `@hone/blood` holds the Blood kernels, so the compiler stays away from every other package. The binary is checked in with its SHA-256, because the Vercel build has no Blood toolchain.
+- **2026-12-24**: A scorer is a Markdown file: YAML front matter (`name`, `description`, `stage`, `threshold`, `sampleRate`, `labels`) and a rubric body. The threshold and sample rate live in the file, unlike Warp. Parsed strictly with Zod in `packages/loop/src/judge`; the defaults `task`, `tools` and `tone` live in `packages/loop/scorers/`.
+- **2026-12-24**: `judgeRun` takes the model from its caller and reads no key, so the package never touches the environment. The model picks a label and writes a reason, reason first in the answer schema. The score and the pass or fail come from the scorer file in code. The run goes in one `<run>` block as JSON with every `<` escaped as `\u003c`, so trace text cannot close it. Its size is bounded: the longest texts are cut first with a visible marker, and the middle of a run with many steps is left out.
+- **2026-12-24**: `judgeRun` throws `JudgeModelError` for any model failure other than an unparsable answer, and drops the original error with its cause chain, because provider errors hold the prompt. A token count the provider did not report is `null`, never 0. A run longer than 60 steps keeps its failed steps first and counts the failed steps it leaves out.
+- **2026-12-24**: Applications are organized by layer (`app`, `components`, `controllers`, `services`, `schemas`, `lib`, `utils`), not by feature, so the dashboard reads like a conventional Next.js app. Packages stay organized by feature. Dependencies go `app`, `controllers`, `services`, then `lib`, `schemas` and `utils`. This replaces "organize by feature, then by role" for applications only.
+- **2026-12-24**: The GitHub App is created with the manifest flow at `/github`. Its credentials are written by the user's Vercel token to Hone's own project (`VERCEL_PROJECT_ID`) as sensitive variables and never stored in the database. The app is private, asks for contents and pull requests (write) and listens to `pull_request`. `/api/github` only verifies signatures until a later issue handles events.
+- **2026-12-24**: The nightly start is a Vercel Schedule with a `path` target (`/api/nightly`, `GET`, `0 3 * * *`) in `applications/dashboard/vercel.json`, not a private `function` target. Vercel prefers `function` for new schedules, but a Next.js route has no `.func` path we could verify, and the route has to be checked by a secret anyway. Vercel sends `Authorization: Bearer $CRON_SECRET` to path targets, the route compares it in constant time, answers 503 without the secret and 401 with a wrong one. Schedules are in beta, so the target may change before general availability. Cron Jobs were not needed.
+- **2026-12-24**: `/api/nightly` only starts a Workflow SDK run and returns. The run id is deduplicated with `start({ hook })` using the schedule execution id (`ce-id`) as token, kept 7 days, so a duplicate delivery never starts a second run. The work is a workflow in `src/workflows`: one step lists candidates, then one step per (run, scorer) judges and stores, five at a time. Steps pass only ids and return only counts and outcomes, because the Workflow SDK stores step inputs and outputs in its event log.
+- **2026-12-24**: The nightly window is the runs started in the last 3 days before the scheduled time that have no score for this scorer name and version. A missed or failed night is caught up the next night, and editing a scorer re-judges at most the sampled runs of the last 3 days. At most 200 judgments run per night, taken round robin across scorers, newest first. When more are eligible, `nightly.cap_reached` is logged with both counts.
+- **2026-12-24**: Sampling is deterministic: the first 48 bits of SHA-256 over scorer name and run id, as a number from 0 to 1, must be below the scorer's `sampleRate`. It does not depend on the scorer version, so a rerun and a new scorer version pick the same runs. A scorer version is the first 16 hex characters of SHA-256 over the scorer's name, description, stage, threshold, labels and rubric. The sample rate and the file name are not part of it.
+- **2026-12-24**: A score is unique on (run, scorer name, scorer version) and is inserted with `on conflict do nothing`. A judgment is skipped when a score exists right before the model call. A `JudgeAnswerError` or a `JudgeModelError` that is not retryable is logged (`nightly.judgment_failed`: scorer, run id, error name) and the night goes on. A retryable model failure is retried by the step (two retries), and a step that still fails counts as failed without stopping the night.
+- **2026-12-24**: The judge model is `HONE_JUDGE_MODEL`, a gateway id. The default is `anthropic/claude-haiku-5.5`: in the public gateway list (`https://ai-gateway.vercel.sh/v1/models`) it costs 0.10 dollars per million input tokens and 0.50 per million output tokens, supports structured output and has a 1M token window. Cheaper models exist (`openai/gpt-oss-20b`, `google/gemini-2.5-flash-lite`), but a judge that reads a whole run should not be the weakest model.
 - **2026-12-26**: Every dashboard page sends `noindex, nofollow`, so a public deployment is never listed by search engines.

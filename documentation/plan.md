@@ -19,12 +19,12 @@ Done when:
 
 Milestone: Phase 1 · Traces.
 
-Goal: add two lines to an AI SDK agent and see its runs in your own Hone.
+Goal: add one line to an AI SDK agent, connect Vercel and see its runs in your own Hone.
 
 Done when:
 
-- [ ] `@hone/sdk` has the span batch schema and `@hone/database` the run and step tables.
-- [ ] `@hone/sdk` sends AI SDK spans to `/api/ingest` with a token.
+- [x] `@hone/sdk` has the span batch schema and `@hone/database` the run and step tables.
+- [x] `@hone/sdk` sends AI SDK spans to `/api/ingest` with a token.
 - [ ] Runs are stored in Postgres and full traces in private Blob.
 - [ ] The dashboard lists runs and shows one run step by step.
 - [ ] The dentist example sends real runs.

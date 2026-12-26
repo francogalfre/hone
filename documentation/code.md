@@ -13,14 +13,26 @@ The goal: a stranger can read Hone in an afternoon. Long explicit names, small f
 
 - **Every file and folder name is one lowercase word.** No hyphens, no underscores, no camelCase. Division happens through folders: `runs/list.ts`, not `runsList.ts`.
 - Exceptions are names a tool mandates: `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `next-env.d.ts`, `page.tsx`, `layout.tsx`, `not-found.tsx`, `error.tsx`, `route.ts`, `icon.png`, `apple-icon.png`, `README.md`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`.
-- **300 lines per file, maximum. Aim for under 150.** Lefthook rejects longer files. When a file grows, split it into a folder of one-word modules.
+- **300 lines per file, maximum. Aim for under 150.** Lefthook rejects longer files. Recorded fixtures and Drizzle's migration snapshots are data and exempt. When a file grows, split it into a folder of one-word modules.
 - **One concept per module.** `stream.ts` exports the stream functions and their private helpers, nothing else.
-- **Organize by feature, then by role.** A feature is a folder. Inside it:
+- **Packages are organized by feature, then by role.** A feature is a folder. Inside it:
   - `schema.ts`: the feature's types and Zod schemas. No behavior beyond validation.
   - one-word constant modules such as `limits.ts` or `colors.ts`: named constants.
   - one module per behavior, named after what it does: `stream.ts`, `draw.ts`, `track.ts`.
   - one module per component, named after what it shows: `preview.tsx`, `ring.tsx`.
-- Behavior modules never declare types, and schema modules never perform I/O.
+- **Applications are organized by layer, like a conventional Next.js app.** `applications/dashboard/src` holds:
+  - `app/`: routes only. A page's own components live in a `components/` folder inside that page (`app/components` for the home page, `app/connect/components`), its server actions in `actions.ts` beside it. `route.ts` is thin: read the request, call a controller, return the response.
+  - `components/`: components used by two or more pages.
+  - `controllers/`: one module per use case. They orchestrate and receive their collaborators as parameters. Small exported functions in the same module wire the real ones for pages and routes.
+  - `services/`: the only code that talks to the outside (Vercel API, Blob, the database).
+  - `schemas/`: Zod schemas and types, one module per domain.
+  - `lib/`: app plumbing such as the environment, access control and the ingest wire protocol.
+  - `utils/`: pure helpers such as formatting and cursors.
+  - `workflows/`: the only place for the `"use workflow"` and `"use step"` directives, which the Workflow SDK needs in files its build can find. A workflow file only orchestrates and imports light modules (`lib`, type imports), because it runs in a sandbox without Node.js. A step file is one thin step that builds its collaborators and calls a controller. Steps take and return ids and counts, never trace text, because the Workflow SDK stores step inputs and outputs.
+  - `styles/` and `proxy.ts`. Nothing else at the top level.
+- Dependencies in an application go one way: `app`, then `controllers`, then `services`, then `lib`, `schemas` and `utils`. `workflows` sits beside `app`: a controller may start a workflow, and a step calls a controller. A `"use client"` file never imports a server module. `proxy.ts` imports only light modules, never the database, Blob or the SDK.
+- Aim for at most about 8 files per folder. Merge one-function files into cohesive modules of 40 to 200 lines. Module constants sit at the top of the module that uses them. One main component per file, and a tiny private subcomponent used by one component may live in its file.
+- In packages, behavior modules never declare types. In every place, schema modules never perform I/O.
 
 ## Functions
 
@@ -66,7 +78,7 @@ Vendored code (`tools/`, `.agents/skills/`) is third party and exempt.
 
 ## Imports
 
-- **No relative imports.** Use the package name (`@hone/configuration`) or the app alias (`@/runs/list`), never `./` or `../`.
+- **No relative imports.** Use the package name (`@hone/configuration`) or the app alias (`@/utils/format`), never `./` or `../`.
 - Groups, one blank line between them: built-ins, external packages, workspace packages, own app. `import type` for types.
 - Named exports only. Default exports only where a tool demands one (`next.config.ts`, Next.js `page.tsx`, `layout.tsx`, `not-found.tsx` and `error.tsx`).
 - No barrel files and no re-exports for convenience.
@@ -99,6 +111,6 @@ Rejected on sight:
 
 ## Tests
 
-- `bun test`. Tests live in `tests/` next to `src/` and mirror it: `src/runs/list.ts` is tested by `tests/runs/list.test.ts`. The `.test` suffix is the one exception to one word per file, because Bun only discovers files named that way.
+- `bun test`. Tests live in `tests/` next to `src/` and mirror it: `src/utils/format.ts` is tested by `tests/utils/format.test.ts`. Shared fakes and fixtures live in `tests/support/`. The `.test` suffix is the one exception to one word per file, because Bun only discovers files named that way.
 - Test names describe the behavior: `rejects a batch with the wrong ingest token`.
 - No network in tests. Model answers come from recorded fixtures, never from a live model.

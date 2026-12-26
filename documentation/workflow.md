@@ -16,12 +16,18 @@ Run from the repository root.
 | `bun run check:types` | TypeScript across every workspace |
 | `bun run test` | `bun test` across every workspace |
 | `bun run build` | Build the dashboard |
+| `cd packages/database && bun run migrate` | Apply the migrations to the database in `DATABASE_URL` |
+| `cd examples/dentist && bun run start` | Send real runs of the demo agent to a Hone |
 
 ## Local setup
 
 1. Install Bun 1.4.
 2. `bun install`. The `prepare` script runs `lefthook install`, which sets up the git hooks.
-3. `bun run dev`, then open `http://localhost:3000`. The dashboard needs no environment variable yet, see [environment.md](./environment.md).
+3. `bun run dev`, then open `http://localhost:3000`. Its variables are in [environment.md](./environment.md).
+
+## Tests that need a database
+
+`packages/database` runs its tests against PGlite, a Postgres that lives in the test process, with the real migrations applied. No server, no variable.
 
 ## Git hooks
 

@@ -13,6 +13,7 @@ All project documentation lives in `documentation/`. There is no other source of
 | `documentation/security.md` | Traces, keys, the GitHub App, untrusted trace text, CI | touching ingest, tokens, workflows or anything that sends data |
 | `documentation/design.md` | Palette, type, voice, pull requests written by Hone | any UI, copy, README or pull request text |
 | `documentation/workflow.md` | Commands, hooks, branches, commits, pull requests, closing out | committing or opening a pull request |
+| `documentation/github.md` | Creating the GitHub App, its permissions and webhook | touching `/github`, `/api/github` or anything that calls GitHub |
 | `documentation/environment.md` | Every environment variable and where it lives | adding or changing a variable |
 | `documentation/plan.md` | Steps, goals and done criteria | starting a new piece of work |
 | `documentation/research.md` | Competitors, people and papers behind the design | changing the loop, the judge or the optimizer |

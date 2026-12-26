@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Adapter that lets Blood 0.0.22 use `zig cc` (pip package ziglang==0.17.1) as its clang.
+# Set ZIG_PYTHON to a python that has ziglang installed.
+set -euo pipefail
+if [ "${1:-}" = "-dumpmachine" ]; then echo x86_64-pc-linux-gnu; exit 0; fi
+arguments=()
+for argument in "$@"; do
+  case "$argument" in
+    --) ;;
+    --target=wasm32-unknown-unknown) arguments+=(-target wasm32-freestanding) ;;
+    *) arguments+=("$argument") ;;
+  esac
+done
+exec "${ZIG_PYTHON:-python3}" -m ziglang cc "${arguments[@]}"

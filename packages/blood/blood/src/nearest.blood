@@ -1,0 +1,46 @@
+// Nearest neighbour by dot product over rows of f32, pre-normalized by the caller.
+// dim must be a multiple of 16. Returns 0 on success and -1 when the arguments are inconsistent.
+namespace nearest
+
+const LANES_PER_STEP: u64 = 16
+
+fn dot(v: [f32], a: u64, b: u64, dim: u64) -> f32 {
+    let zero = std.simd.f32x4.splat(0.0)
+    let acc = loop (k: u64 = 0, c0: simd<f32, 4> = zero, c1: simd<f32, 4> = zero, c2: simd<f32, 4> = zero, c3: simd<f32, 4> = zero) {
+        if k >= dim { break std.simd.f32x4.add(std.simd.f32x4.add(c0, c1), std.simd.f32x4.add(c2, c3)) }
+        else {
+            continue(k + LANES_PER_STEP,
+                std.simd.f32x4.add(c0, std.simd.f32x4.mul(std.simd.f32x4.load_slice(v, a + k), std.simd.f32x4.load_slice(v, b + k))),
+                std.simd.f32x4.add(c1, std.simd.f32x4.mul(std.simd.f32x4.load_slice(v, a + k + 4), std.simd.f32x4.load_slice(v, b + k + 4))),
+                std.simd.f32x4.add(c2, std.simd.f32x4.mul(std.simd.f32x4.load_slice(v, a + k + 8), std.simd.f32x4.load_slice(v, b + k + 8))),
+                std.simd.f32x4.add(c3, std.simd.f32x4.mul(std.simd.f32x4.load_slice(v, a + k + 12), std.simd.f32x4.load_slice(v, b + k + 12))))
+        }
+    }
+    std.simd.f32x4.reduce_add(acc)
+}
+
+fn best_for(v: [f32], i: u64, n: u64, dim: u64) -> (u32, f32) {
+    loop (j: u64 = 0, best: u32 = 0, score: f32 = -2.0) {
+        if j >= n { break (best, score) }
+        else if j == i { continue(j + 1, best, score) }
+        else {
+            let s = dot(v, i * dim, j * dim, dim)
+            if s > score { continue(j + 1, j.to_u32(), s) } else { continue(j + 1, best, score) }
+        }
+    }
+}
+
+fn is_consistent(v: [f32], n: u64, dim: u64, idx: [u32], sc: [f32]) -> bool {
+    n >= 2 && dim > 0 && dim % LANES_PER_STEP == 0 && v.len() == n * dim && idx.len() >= n && sc.len() >= n
+}
+
+@export("nearest_simd")
+pub fn nearest_simd(v: [f32], n: u32, dim: u32, mut idx: [u32], mut sc: [f32]) -> i32 {
+    if !is_consistent(v, n.to_u64(), dim.to_u64(), idx, sc) { return -1 }
+    for i in 0..n.to_u64() {
+        let (b, s) = best_for(v, i, n.to_u64(), dim.to_u64())
+        idx[i] = b
+        sc[i] = s
+    }
+    0
+}

@@ -1,0 +1,1 @@
+export const MAXIMUM_STEPS_PER_ANSWER = 6;
