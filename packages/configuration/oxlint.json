@@ -59,7 +59,8 @@
         "**/postcss.config.mjs",
         "**/src/app/**/page.tsx",
         "**/src/app/**/layout.tsx",
-        "**/src/app/**/not-found.tsx"
+        "**/src/app/**/not-found.tsx",
+        "**/src/app/**/error.tsx"
       ],
       "rules": {
         "import/no-default-export": "off"
