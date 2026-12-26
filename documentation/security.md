@@ -18,7 +18,7 @@ What Hone protects and how. Read it before touching ingest, tokens, the GitHub A
 - **The optimizer is fenced.** It can only write the files the user allowed (prompts, skills, tool descriptions). It never writes scorers, rubrics, cases, code, workflows or dependency files. CODEOWNERS on the agent's repository makes the user review every Hone pull request.
 - **Replays run in a Vercel Sandbox** with no access to the dashboard's secrets. Tool calls in a replay use recorded answers unless the user marks a tool as safe to call.
 - **The GitHub App asks for the least it needs**: contents and pull requests on the repositories the user picks.
-- **The dashboard is private by default.** Every page asks for `HONE_PASSWORD` over HTTP Basic, and it answers 503 when the variable is missing. Only `/api/ingest`, which checks its own token, `/api/health`, the favicon and Next.js's own static files are open. Vercel's Standard Protection does not cover production domains, so Hone never relies on it.
+- **The dashboard is private by default.** Every page asks for `HONE_PASSWORD` over HTTP Basic, and it answers 503 when the variable is missing. Only `/api/ingest`, which checks its own token, `/api/health`, the favicon and Next.js's own static files are open. Vercel's Standard Protection does not cover production domains, so Hone never relies on it. Every page also sends `noindex, nofollow`, so search engines do not list it.
 - **The Vercel access token is never stored.** The connect screen uses it to list the projects and to write two variables. Between the two steps it stays in the page, never in a URL, a cookie, a log or the database.
 
 ## CI

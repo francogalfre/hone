@@ -102,3 +102,4 @@ Each decision has a date. Changing one means writing a new line, not editing the
 - **2026-12-24**: Blood is allowed for numeric work with no text crossing the boundary, compiled to WebAssembly with no imports. This narrows the earlier decision that kept it out of the core. The numbers are in [research.md](./research.md).
 - **2026-12-24**: Postgres through the Neon WebSocket pool, because a run and its steps are written in one transaction and the HTTP driver has none. A connection is used once and closed, because one that sat idle in a frozen function is dead when it wakes up.
 - **2026-12-24**: The bug of the dentist example lives in its instructions and tool texts, not in code, because Hone never changes code.
+- **2026-12-26**: Every dashboard page sends `noindex, nofollow`, so a public deployment is never listed by search engines.
