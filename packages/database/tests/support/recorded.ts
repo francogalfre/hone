@@ -1,5 +1,7 @@
 import type { RecordedRun, RecordedStep } from "@hone/sdk/trace/schema";
 
+import type { ScoreInsert } from "@hone/database/scores/schema";
+
 const BASE_TIME_IN_MILLISECONDS = Date.UTC(2026, 11, 24, 12, 0, 0);
 
 export function buildModelStep(position: number): RecordedStep {
@@ -50,4 +52,19 @@ export function buildRun(id: string, startedAt: Date): RecordedRun {
 
 export function buildStartTime(offsetInSeconds: number): Date {
   return new Date(BASE_TIME_IN_MILLISECONDS + offsetInSeconds * 1000);
+}
+
+export function buildScore(runId: string, scorerName: string, scorerVersion: string): ScoreInsert {
+  return {
+    runId,
+    scorerName,
+    scorerVersion,
+    label: "done",
+    score: 1,
+    isPassing: true,
+    reason: "private reason text",
+    inputTokens: 1200,
+    outputTokens: null,
+    modelId: "recorded-judge",
+  };
 }

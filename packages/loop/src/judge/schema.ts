@@ -70,7 +70,12 @@ export const judgeAnswerSchema = z.object({
 
 export type ScorerLabel = z.infer<typeof labelSchema>;
 export type ScorerFrontMatter = z.infer<typeof frontMatterSchema>;
-export type Scorer = ScorerFrontMatter & { fileName: string; rubric: string };
+export type Scorer = ScorerFrontMatter & { fileName: string; rubric: string; version: string };
+export type ScorerVersionContent = Pick<
+  Scorer,
+  "name" | "description" | "stage" | "threshold" | "labels" | "rubric"
+>;
+export type SampleRunRequest = { runId: string; scorerName: string; sampleRate: number };
 export type ParseScorerRequest = { fileName: string; content: string };
 export type JudgeAnswer = z.infer<typeof judgeAnswerSchema>;
 export type JudgeRunRequest = { run: RecordedRun; scorer: Scorer; model: LanguageModel };

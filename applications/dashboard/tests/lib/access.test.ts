@@ -58,7 +58,13 @@ describe("decideAccess", () => {
   });
 
   test("keeps the open paths open, even without a password configured", () => {
-    for (const pathname of ["/api/ingest", "/api/github", "/api/health"]) {
+    for (const pathname of [
+      "/api/ingest",
+      "/api/github",
+      "/api/health",
+      "/api/nightly",
+      "/.well-known/workflow/v1/flow",
+    ]) {
       expect(decide(pathname, null)).toBe("allowed");
       expect(decideWithPassword(pathname, null, undefined)).toBe("allowed");
     }
@@ -93,6 +99,14 @@ describe("decideAccess", () => {
       "/_next/static/../../connect",
       "/_next/staticx",
       "/_next/image",
+      "/api/nightly/",
+      "/api/nightlyx",
+      "/.well-known/workflow/v1/flow/",
+      "/.well-known/workflow/v1/flowx",
+      "/.well-known/workflow/v1/manifest.json",
+      "/.well-known/workflow/v1/webhook/token",
+      "/.well-known/workflow/v1/step",
+      "/.well-known/workflow",
     ];
 
     for (const pathname of tricks) {

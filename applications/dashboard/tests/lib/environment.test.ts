@@ -2,7 +2,9 @@ import { describe, expect, test } from "bun:test";
 
 import {
   hasGithubCredentials,
+  readCronSecret,
   readEnvironment,
+  readJudgeModel,
   readOwnProjectId,
   readWebhookSecret,
 } from "@/lib/environment";
@@ -131,5 +133,28 @@ describe("readOwnProjectId", () => {
     expect(readOwnProjectId({ VERCEL_PROJECT_ID: "prj_1" })).toBe("prj_1");
     expect(readOwnProjectId({ VERCEL_PROJECT_ID: "" })).toBeNull();
     expect(readOwnProjectId({})).toBeNull();
+  });
+});
+
+describe("readCronSecret", () => {
+  test("returns the secret when it has at least 16 characters", () => {
+    expect(readCronSecret({ CRON_SECRET: "c".repeat(16) })).toBe("c".repeat(16));
+  });
+
+  test("returns null when it is missing, empty or too short", () => {
+    expect(readCronSecret({})).toBeNull();
+    expect(readCronSecret({ CRON_SECRET: "" })).toBeNull();
+    expect(readCronSecret({ CRON_SECRET: "c".repeat(15) })).toBeNull();
+  });
+});
+
+describe("readJudgeModel", () => {
+  test("returns the configured gateway model id", () => {
+    expect(readJudgeModel({ HONE_JUDGE_MODEL: "openai/gpt-5-mini" })).toBe("openai/gpt-5-mini");
+  });
+
+  test("returns the default model when the variable is missing or empty", () => {
+    expect(readJudgeModel({})).toBe("anthropic/claude-haiku-5.5");
+    expect(readJudgeModel({ HONE_JUDGE_MODEL: "" })).toBe("anthropic/claude-haiku-5.5");
   });
 });

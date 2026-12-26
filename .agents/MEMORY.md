@@ -29,6 +29,12 @@ How to write here:
 
 - 2026-12-24: The GitHub screen needs `VERCEL_PROJECT_ID`, a Vercel system variable, to find Hone's own project and team. The manifest has no `name`, so GitHub asks the user for one. Nothing reads the three GitHub variables yet except the webhook route; the PEM is multi line.
 
+- 2026-12-24: Nightly judging (#14) lives in `applications/dashboard/src/workflows` (workflow and two steps), `controllers/judging.ts` (listing and judging, collaborators injected) and `controllers/collaborators.ts` (real wiring). `next.config.ts` wraps the config with `withWorkflow` and exports the plain `nextConfiguration` for tests. The build generates `src/app/.well-known/workflow/v1/*` (self ignored); `bun run build` prints "20 steps, 1 workflow" because the SDK registers its own steps.
+- 2026-12-24: To try the nightly route on a built app without Vercel: `next start` with `CRON_SECRET`, then `curl -H "Authorization: Bearer $CRON_SECRET" -H "ce-id: x" -H "ce-vssscheduledat: 2026-12-25T03:00:00Z" /api/nightly`. Set `WORKFLOW_LOCAL_DATA_DIR` to a scratch folder or the SDK writes `.workflow-data/` in the app. The local world runs steps through the app's own flow route and refuses requests without its queue key.
+- 2026-12-24: A full night was never run: it needs Neon (the driver is WebSocket only, PGlite cannot stand in), a Blob store and a gateway key. The route, the proxy, the dedupe of a duplicate delivery and the workflow plumbing were tried locally, with the database unreachable, which makes the listing step fail after its retries.
+- 2026-12-24: Scorer files are found with `process.cwd()` plus `../../packages/loop/scorers` (`services/scorers.ts`) and shipped by `outputFileTracingIncludes` for the flow route and `/runs/[id]`, checked in the `.nft.json` files. Whether `process.cwd()` is the app folder inside a Vercel function with root directory `applications/dashboard` is not verified.
+- 2026-12-24: The `reason` of a score is model text that may quote a trace. It is shown as text on the run page and must never reach a log or an event.
+
 ## Open
 
 - 2026-12-24: eve registers its own copy of `@ai-sdk/otel` and hides inputs and outputs in production by default. Whether `registerHone` works inside an eve project is untested.

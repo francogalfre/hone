@@ -7,6 +7,7 @@ import {
 } from "@hone/loop/judge/patterns";
 import { describeScorerIssues } from "@hone/loop/judge/issues";
 import { scorerDocumentSchema } from "@hone/loop/judge/schema";
+import { computeScorerVersion } from "@hone/loop/judge/version";
 import type { ParseScorerRequest, Scorer } from "@hone/loop/judge/schema";
 import type { JsonValue } from "@hone/sdk/json/schema";
 
@@ -27,11 +28,10 @@ export function parseScorer(request: ParseScorerRequest): Scorer {
     throw new Error(describeScorerIssues(request.fileName, parsed.error));
   }
 
-  return {
-    fileName: request.fileName,
-    ...parsed.data.frontMatter,
-    rubric: parsed.data.body.trim(),
-  };
+  const rubric = parsed.data.body.trim();
+  const version = computeScorerVersion({ ...parsed.data.frontMatter, rubric });
+
+  return { fileName: request.fileName, ...parsed.data.frontMatter, rubric, version };
 }
 
 function normalizeText(content: string): string {

@@ -8,6 +8,8 @@ const OPEN_PATHS: ReadonlySet<string> = new Set([
   "/api/ingest",
   "/api/github",
   "/api/health",
+  "/api/nightly",
+  "/.well-known/workflow/v1/flow",
   "/favicon.ico",
 ]);
 const OPEN_ASSET_PREFIX = "/_next/static/";

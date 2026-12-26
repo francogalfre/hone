@@ -28,8 +28,9 @@ The goal: a stranger can read Hone in an afternoon. Long explicit names, small f
   - `schemas/`: Zod schemas and types, one module per domain.
   - `lib/`: app plumbing such as the environment, access control and the ingest wire protocol.
   - `utils/`: pure helpers such as formatting and cursors.
+  - `workflows/`: the only place for the `"use workflow"` and `"use step"` directives, which the Workflow SDK needs in files its build can find. A workflow file only orchestrates and imports light modules (`lib`, type imports), because it runs in a sandbox without Node.js. A step file is one thin step that builds its collaborators and calls a controller. Steps take and return ids and counts, never trace text, because the Workflow SDK stores step inputs and outputs.
   - `styles/` and `proxy.ts`. Nothing else at the top level.
-- Dependencies in an application go one way: `app`, then `controllers`, then `services`, then `lib`, `schemas` and `utils`. A `"use client"` file never imports a server module. `proxy.ts` imports only light modules, never the database, Blob or the SDK.
+- Dependencies in an application go one way: `app`, then `controllers`, then `services`, then `lib`, `schemas` and `utils`. `workflows` sits beside `app`: a controller may start a workflow, and a step calls a controller. A `"use client"` file never imports a server module. `proxy.ts` imports only light modules, never the database, Blob or the SDK.
 - Aim for at most about 8 files per folder. Merge one-function files into cohesive modules of 40 to 200 lines. Module constants sit at the top of the module that uses them. One main component per file, and a tiny private subcomponent used by one component may live in its file.
 - In packages, behavior modules never declare types. In every place, schema modules never perform I/O.
 

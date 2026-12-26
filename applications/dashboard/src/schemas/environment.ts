@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const INGEST_TOKEN_MINIMUM_LENGTH = 32;
 export const PASSWORD_MINIMUM_LENGTH = 12;
+export const CRON_SECRET_MINIMUM_LENGTH = 16;
+export const DEFAULT_JUDGE_MODEL = "anthropic/claude-haiku-5.5";
 export const PRODUCTION_HOST_PATTERN = /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{1,5})?$/i;
 
 const requiredTextSchema = z.string("is missing").min(1, "is empty");
@@ -13,6 +15,12 @@ export const ingestTokenSchema = z
 export const passwordSchema = z
   .string("is missing")
   .min(PASSWORD_MINIMUM_LENGTH, `must have at least ${PASSWORD_MINIMUM_LENGTH} characters`);
+
+export const cronSecretSchema = z
+  .string("is missing")
+  .min(CRON_SECRET_MINIMUM_LENGTH, `must have at least ${CRON_SECRET_MINIMUM_LENGTH} characters`);
+
+export const judgeModelSchema = z.string("must be text").min(1, "is empty");
 
 export const productionHostSchema = z
   .string("must be text")

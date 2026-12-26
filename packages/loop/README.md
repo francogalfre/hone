@@ -72,4 +72,9 @@ A `Judgment` has `scorerName`, `label`, `score`, `isPassing`, `reason`, `usage` 
 - An answer that does not parse, or a label the scorer does not define, throws `JudgeAnswerError` with the scorer name, the run id and the usage of that answer (`null` when the SDK gave none). Its message never holds trace or model text.
 - Any other failure (network, provider, rate limit, retries exhausted) is retried twice by the SDK, then thrown as `JudgeModelError` with the scorer name, the run id, the name of the last error, its HTTP status code and `isRetryable` (both `null` when unknown). The original error is dropped on purpose: provider errors carry the request body, which holds the run.
 
-Status: scorers, their loader and `judgeRun` are built. Sampling, storing judgments and calibration are not.
+## Version and sampling
+
+- `Scorer.version` is the first 16 hex characters of SHA-256 over the scorer's name, description, stage, threshold, labels and rubric, computed by `parseScorer`. Line endings, the byte order mark, the file name and the `sampleRate` are not part of it. Any edit that can change a judgment gives a new version, so scores stay tied to the scorer that made them.
+- `isRunSampled({ runId, scorerName, sampleRate })` is deterministic. The first 48 bits of SHA-256 over the scorer name and the run id, read as a number from 0 up to but not including 1, must be below `sampleRate`. A rate of 0 samples nothing, a rate of 1 samples every run, and a run sampled at a lower rate is also sampled at a higher one. The same run is picked again on a rerun and after a new scorer version, and different scorers pick different runs.
+
+Status: scorers, their loader, `judgeRun`, versions and sampling are built. The dashboard runs them every night. Calibration is not built.

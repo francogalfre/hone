@@ -1,8 +1,11 @@
 import type { ZodError } from "zod";
 
 import {
+  DEFAULT_JUDGE_MODEL,
+  cronSecretSchema,
   environmentSchema,
   ingestTokenSchema,
+  judgeModelSchema,
   productionHostSchema,
   setupEnvironmentSchema,
 } from "@/schemas/environment";
@@ -64,4 +67,16 @@ export function hasGithubCredentials(source: EnvironmentSource): boolean {
   return [GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_WEBHOOK_SECRET].every(
     (credential) => credential !== undefined,
   );
+}
+
+export function readCronSecret(source: EnvironmentSource): string | null {
+  const parsed = cronSecretSchema.safeParse(source.CRON_SECRET);
+
+  return parsed.success ? parsed.data : null;
+}
+
+export function readJudgeModel(source: EnvironmentSource): string {
+  const parsed = judgeModelSchema.safeParse(source.HONE_JUDGE_MODEL);
+
+  return parsed.success ? parsed.data : DEFAULT_JUDGE_MODEL;
 }

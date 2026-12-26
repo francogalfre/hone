@@ -12,11 +12,13 @@
   },
   "dependencies": {
     "@hone/database": "workspace:*",
+    "@hone/loop": "workspace:*",
     "@hone/sdk": "workspace:*",
     "@vercel/blob": "2.9.0",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "workflow": "5.12.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
