@@ -16,7 +16,10 @@
     "check:format": "oxfmt --config packages/configuration/oxfmt.json --check applications packages examples",
     "check:types": "turbo run check:types",
     "test": "turbo run test",
-    "branding": "bun tools/branding/build.mjs branding"
+    "branding": "bun tools/branding/build.mjs branding",
+    "database:generate": "bun --env-file=applications/dashboard/.env.local run --cwd packages/database generate",
+    "database:migrate": "bun --env-file=applications/dashboard/.env.local run --cwd packages/database migrate",
+    "example:dentist": "bun run --cwd examples/dentist start"
   },
   "devDependencies": {
     "@hone/configuration": "workspace:*",
